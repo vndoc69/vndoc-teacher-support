@@ -26,3 +26,8 @@ Không chia sẻ hoặc ghi Cloudflare secrets vào chat hay repo.
 Đã nối các thẻ trong giao diện tới cổng game `https://games.vndoc.edu.vn/`, English Tank `https://vndoc-tank-english.pages.dev/`, đề thi/ôn thi `https://vndoc-on-thi.vndoc-reports-094bdb.workers.dev/`, Trường Làng `https://vndoc-truong-lang.vndoc-reports-094bdb.workers.dev/`, và luyện viết `https://hoclieu.app/tap-viet-chu`. Công cụ Toán chưa có URL chạy công khai xác minh nên được gắn trạng thái “Chưa có link”. Commit cập nhật `0974c19df6a06848cca83f3bd490d0c8a341d5a6`; kiểm tra workflow Actions để xác nhận deploy.
 
 Deploy sau cập nhật liên kết đã hoàn tất: preview https://85333e8a.vndoc-teacher-support.pages.dev; GitHub Actions run https://github.com/vndoc69/vndoc-teacher-support/actions/runs/47040945780 thành công.
+
+
+Đã bổ sung thẻ English 9 Vocabulary Quest: https://vndoc-english9.vndoc-reports-094bdb.workers.dev/. Commit `0b9a8b2e5a9f5b28a01c101a1c40a2b70afcc37c`; run `47041165557` chờ xác nhận deploy.
+
+Run `47041165557` đã hoàn tất thành công. Bản mới nhất: https://6a4150f6.vndoc-teacher-support.pages.dev.
