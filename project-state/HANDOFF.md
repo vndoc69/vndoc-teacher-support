@@ -30,3 +30,9 @@ Thẻ điều hướng trên portal đã nối tới các URL chạy công khai:
 ## Kết quả deploy mới nhất
 
 Portal đã deploy sau khi nối các liên kết: https://85333e8a.vndoc-teacher-support.pages.dev. Run thành công: https://github.com/vndoc69/vndoc-teacher-support/actions/runs/47040945780.
+
+
+English 9 Vocabulary Quest cũng đã được thêm vào portal, URL: https://vndoc-english9.vndoc-reports-094bdb.workers.dev/. Commit `0b9a8b2e5a9f5b28a01c101a1c40a2b70afcc37c`; kiểm tra run `47041165557` để xác nhận deploy mới nhất.
+
+
+Bản mới nhất có English 9 Vocabulary Quest đã deploy thành công tại https://6a4150f6.vndoc-teacher-support.pages.dev; Actions run: https://github.com/vndoc69/vndoc-teacher-support/actions/runs/47041165557.
