@@ -12,8 +12,10 @@ const validIds = new Set(cards.map(card => card.dataset.id));
 let kind = '';
 let savedOnly = false;
 let saved = new Set();
+let storageWritable = true;
 
 function readSaved() {
+  if (!storageWritable) return;
   try {
     const values = JSON.parse(localStorage.getItem(storageKey) || '[]');
     if (Array.isArray(values)) saved = new Set(values.filter(id => validIds.has(id)));
@@ -99,10 +101,11 @@ savedButton.addEventListener('click', () => {
 });
 for (const card of cards) {
   card.querySelector('.save').addEventListener('click', () => {
+    readSaved();
     const id = card.dataset.id;
     if (saved.has(id)) saved.delete(id);
     else saved.add(id);
-    try { localStorage.setItem(storageKey, JSON.stringify([...saved])); } catch { /* Stored in memory. */ }
+    try { localStorage.setItem(storageKey, JSON.stringify([...saved])); } catch { storageWritable = false; }
     render();
     if (savedOnly && card.hidden) (document.querySelector('.card:not([hidden]) .save') || one('#show-all')).focus();
   });

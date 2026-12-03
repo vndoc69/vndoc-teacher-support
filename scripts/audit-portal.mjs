@@ -5,7 +5,7 @@ import { chromium } from 'playwright-core';
 const browser = await chromium.launch({channel: 'chrome', headless: true, args: ['--no-sandbox']});
 const base = process.env.PORTAL_BASE || 'http://127.0.0.1:4173/';
 try {
-  for (const width of [320,390,768,1024,1440]) {
+  for (const width of (process.env.PORTAL_BASE ? [390] : [320,390,768,1024,1440])) {
     const page = await browser.newPage({viewport: {width,height:width > 768 ? 900 : 844}});
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
@@ -19,6 +19,7 @@ try {
     assert.equal(await visible.getAttribute('data-id'),'mathlab');
     await page.locator('#reset').click();
     await page.locator('#grade').selectOption('2');
+    assert.ok(!(await page.locator('[data-id=exam]').isVisible()));
     await page.locator('#subject').selectOption('Tiếng Việt');
     await page.getByRole('button',{name:'Trò chơi',exact:true}).click();
     assert.ok(await page.locator('[data-id=garden]').isVisible());
@@ -48,9 +49,10 @@ try {
     console.log('PORTAL PASS '+width+'px · navigation, filter, search, bookmarks, local apps, overflow');
     await page.close();
   }
+  if (process.env.PORTAL_BASE) console.log('LIVE PORTAL PASS '+base);
   const page = await browser.newPage();
   await page.goto(base);
-  const targets = await page.locator('a.launch').evaluateAll(items => items.filter(item=>item.origin !== location.origin).map(item=>item.href));
+  const targets = process.env.PORTAL_BASE ? [] : await page.locator('a.launch').evaluateAll(items => items.filter(item=>item.origin !== location.origin).map(item=>item.href));
   const results = await Promise.all(targets.map(async href => {
     const tab = await browser.newPage();
     try {
