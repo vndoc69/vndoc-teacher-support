@@ -1,0 +1,41 @@
+name: Check teaching projects in Cloudflare
+on:
+  push:
+    branches: [audit/teacher-projects-dec03]
+permissions: {}
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read public teaching project names
+        env:
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        shell: python
+        run: |
+          import json, os, re, urllib.error, urllib.request
+          root = 'https://api.cloudflare.com/client/v4/accounts/' + os.environ['CF_ACCOUNT']
+          headers = {'Authorization': 'Bearer ' + os.environ['CF_TOKEN']}
+          educational = re.compile('bat-?de|toan|tu-duy|net-chu|tap-viet|math|geometry|quiz|exam|on-thi|game|english|tieng|hoc|luyen|vocab|lop|classroom|teacher|admission|truong|khoa|hoa-hoc|vat-ly|soan|garden|stem|flashcard|wheel|millionaire|race|de-thi|education|phieu')
+          internal = re.compile('admin|internal|secret|debug|staging|proxy|api-|backup|report')
+          for label, path in [('Pages','/pages/projects'), ('Workers','/workers/scripts')]:
+              names = set()
+              for page in range(1,101):
+                  query = '?per_page=25&page='+str(page) if label == 'Pages' else ''
+                  try:
+                      request=urllib.request.Request(root + path + query, headers=headers)
+                      with urllib.request.urlopen(request,timeout=20) as response: body=json.load(response)
+                  except urllib.error.HTTPError as e:
+                      print('INVENTORY',label,'HTTP',e.code)
+                      break
+                  if not body.get('success'): print('INVENTORY',label,'unavailable'); break
+                  rows=body['result']
+                  for row in rows:
+                      name=row.get('name') or row.get('id') or ''
+                      if name in names: continue
+                      names.add(name)
+                      if educational.search(name) and not internal.search(name):
+                          print('EDU',label,name,row.get('subdomain','') if label == 'Pages' else '')
+                  info=body.get('result_info') or {}
+                  if label=='Workers' or len(rows)<25 or (info.get('total_pages') and page>=info['total_pages']): break
+              print('TOTAL READ',label,len(names))
