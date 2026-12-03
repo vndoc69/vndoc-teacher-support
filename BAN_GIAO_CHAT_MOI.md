@@ -24,3 +24,5 @@ Không chia sẻ hoặc ghi Cloudflare secrets vào chat hay repo.
 ## Kết nối game và công cụ — 03/12/2026
 
 Đã nối các thẻ trong giao diện tới cổng game `https://games.vndoc.edu.vn/`, English Tank `https://vndoc-tank-english.pages.dev/`, đề thi/ôn thi `https://vndoc-on-thi.vndoc-reports-094bdb.workers.dev/`, Trường Làng `https://vndoc-truong-lang.vndoc-reports-094bdb.workers.dev/`, và luyện viết `https://hoclieu.app/tap-viet-chu`. Công cụ Toán chưa có URL chạy công khai xác minh nên được gắn trạng thái “Chưa có link”. Commit cập nhật `0974c19df6a06848cca83f3bd490d0c8a341d5a6`; kiểm tra workflow Actions để xác nhận deploy.
+
+Deploy sau cập nhật liên kết đã hoàn tất: preview https://85333e8a.vndoc-teacher-support.pages.dev; GitHub Actions run https://github.com/vndoc69/vndoc-teacher-support/actions/runs/47040945780 thành công.
