@@ -79,4 +79,5 @@ jobs:
 
       - name: Report deployment URL
         if: success()
-        run: echo "Cloudflare Pages: ${{ steps.deploy.outputs.deployment-url }}" >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          echo "Cloudflare Pages: ${{ steps.deploy.outputs.deployment-url }}" >> "$GITHUB_STEP_SUMMARY"
