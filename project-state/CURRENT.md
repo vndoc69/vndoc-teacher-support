@@ -36,3 +36,10 @@ Các thẻ đã chuyển thành liên kết mở sản phẩm ở tab mới:
 - Công cụ Toán học chưa có URL triển khai công khai được xác minh; thẻ hiển thị “Chưa có link” để tránh đưa người dùng tới địa chỉ sai.
 
 Commit cập nhật giao diện: `0974c19df6a06848cca83f3bd490d0c8a341d5a6`. Workflow Cloudflare đang được kích hoạt từ commit này; cập nhật URL deployment sau khi Actions hoàn tất.
+
+
+## Deploy sau khi kết nối liên kết — hoàn tất 03/12/2026
+
+- Preview mới nhất: https://85333e8a.vndoc-teacher-support.pages.dev
+- GitHub Actions: https://github.com/vndoc69/vndoc-teacher-support/actions/runs/47040945780 — run 4, trạng thái success. Wrangler xác nhận deploy hoàn tất.
+- Bản đã deploy có các liên kết tới sản phẩm đã xác minh.
