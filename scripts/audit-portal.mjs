@@ -11,7 +11,7 @@ try {
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(base);
     const visible = page.locator('.card:visible');
-    assert.equal(await visible.count(), 15);
+    assert.equal(await visible.count(), 16);
     assert.ok(await page.locator('.hero img').evaluate(img => img.complete && img.naturalWidth > 0));
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'horizontal overflow at '+width);
     await page.locator('#query').fill('do thi');
@@ -34,12 +34,35 @@ try {
     await visible.locator('.save').click();
     assert.ok(await page.locator('#empty').isVisible());
     await page.locator('#show-all').click();
-    assert.equal(await visible.count(),15);
+    assert.equal(await visible.count(),16);
     const targets = await page.locator('.launch').evaluateAll(items => items.map(item=>item.href));
     assert.equal(new Set(targets).size,targets.length);
     await page.locator('[data-id=picker] .launch').click();
     assert.match(await page.title(),/Gọi Tên/i);
     await page.goBack();
+    await page.locator('#query').fill('batde');
+    assert.equal(await visible.getAttribute('data-id'), 'bat-de');
+    assert.equal(await visible.locator('.launch').getAttribute('href'), 'https://batde.vndoc-reports-094bdb.workers.dev/');
+    if (width === 390) {
+      await visible.locator('.launch').click();
+      assert.match(await page.title(), /bắt dê/i);
+      await page.goBack();
+      await page.locator('#reset').click();
+      await page.locator('#grade').selectOption('5');
+      await page.locator('#subject').selectOption('Toán');
+      await page.locator('#query').fill('toan-tu-duy');
+      assert.equal(await visible.getAttribute('data-id'), 'toan-tu-duy');
+      await visible.locator('.launch').click();
+      assert.match(await page.title(), /Toán tư duy/i);
+      await page.locator('#gr').selectOption('5');
+      await page.locator('#go').click();
+      assert.ok(await page.locator('#a0').isVisible());
+      await page.goBack();
+    }
+    await page.evaluate(() => localStorage.setItem('batde:v1', '{}'));
+    await page.reload();
+    await page.locator('#reset').click();
+    assert.equal(await page.locator('[data-id=bat-de] .launch').getAttribute('href'), '/apps/bat-de/');
     await page.locator('[data-id=bat-de] .launch').click();
     assert.match(await page.title(),/bắt dê/i);
     await page.goBack();

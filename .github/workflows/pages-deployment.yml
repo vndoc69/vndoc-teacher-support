@@ -30,7 +30,7 @@ jobs:
         uses: actions/checkout@v6
         with:
           repository: vndoc69/batde
-          ref: a82c44b6b20b726d983eddf48bfce5d04ee8a599
+          ref: 932c1c7e545ebda423ca0355cfde5754fcf93227
           path: upstream-batde
           persist-credentials: false
 

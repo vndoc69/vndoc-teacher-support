@@ -22,6 +22,13 @@ function readSaved() {
   } catch { /* Keep bookmarks usable for this visit. */ }
 }
 
+// A saved roster belongs to the origin where the teacher created it.
+try {
+  if (localStorage.getItem('batde:v1') !== null) {
+    one('[data-id="bat-de"] .launch').href = '/apps/bat-de/';
+  }
+} catch { /* The standalone game remains available when storage is disabled. */ }
+
 function normalize(value) {
   return value.toLocaleLowerCase('vi').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
 }
