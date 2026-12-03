@@ -15,3 +15,5 @@
 - Tạo Site Work owner-only và lưu project ID trong `.openai/hosting.json`.
 - Chưa thể tạo repo/push hoặc chạy deployment: GitHub connector không cung cấp thao tác tạo repository, trình duyệt tích hợp timeout; chưa có GitHub Actions secrets Cloudflare được xác minh.
 - Cập nhật `CURRENT.md` và `HANDOFF.md` theo trạng thái thực tế; không ghi nhận publish thành công.
+- 03/12/2026: Đã đẩy nguồn lên repo `vndoc69/vndoc-teacher-support` nhánh `main`. Hai run đầu báo YAML sai cú pháp dòng 82; đã đổi lệnh ghi URL thành block scalar và cập nhật workflow ở commit `ef21cbfb5ca174a4e7f274c433f16b41fb7c9b20`.
+- 03/12/2026: Workflow run `47038196029` đã checkout và chuẩn bị `dist/` thành công; bước Cloudflare API trả `Authentication error`, nên deploy bị skip. Log chỉ hiển thị secrets dạng masked; chưa thể xác nhận token/account ID. Cần người dùng thay/kiểm tra token và đối chiếu account ID rồi chạy lại.
