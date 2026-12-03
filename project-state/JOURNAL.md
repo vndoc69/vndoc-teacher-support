@@ -1,0 +1,17 @@
+# Nhật ký cổng hỗ trợ giáo viên VnDoc
+
+- 03/12/2026: Tạo preview tổng quan; bổ sung tìm kiếm và bộ lọc nhóm, môn, lớp 1–12. Tạo thiết kế Canva chỉnh sửa được.
+- 03/12/2026: Kiểm tra GitHub connector: chưa có repo riêng cho cổng giáo viên và connector không có thao tác tạo repository. Workspace không có `gh`, Wrangler CLI hoặc credentials Cloudflare.
+- 03/12/2026: Tạo `.github/workflows/pages-deployment.yml` cho GitHub Actions → Cloudflare Pages. Workflow chuẩn bị static `dist/`, tự tạo Pages project qua API khi chưa tồn tại, deploy bằng Wrangler Action v4 và ghi URL vào Actions summary.
+- 03/12/2026: Thêm `README.md`, `DEPLOYMENT.md`; cập nhật hướng dẫn duy trì project-state để đồng bộ CURRENT/JOURNAL/HANDOFF sau cả kết quả thành công lẫn thất bại.
+- 03/12/2026: Chưa push/chạy workflow vì chưa có repo riêng và chưa cấu hình hai GitHub Actions secrets Cloudflare. Ghi nhận blocker, chưa tuyên bố đã deploy.
+- 03/12/2026: Thử mở GitHub trong trình duyệt tích hợp để tạo repository theo yêu cầu; trang không mở được và không có tab nào được tạo. Không có thay đổi bên ngoài. Hiện không có API GitHub tạo repo hoặc thông tin xác thực cục bộ để dùng phương án khác.
+- 03/12/2026: Thử lưu `BAN_GIAO_CHAT_MOI.md` vào Library qua writer được cung cấp; thao tác không hoàn tất. Theo quy trình an toàn, không thử ghi lại lần nữa; giữ bản Markdown trong thư mục dự án để tải/mở.
+
+## 2026-12-03 — Chuẩn bị triển khai tự động
+
+- Hoàn tất cấu hình workflow GitHub Actions → Cloudflare Pages và tài liệu thiết lập.
+- Tạo commit cục bộ `d07ccda` trên nhánh `main`; working tree đã được commit.
+- Tạo Site Work owner-only và lưu project ID trong `.openai/hosting.json`.
+- Chưa thể tạo repo/push hoặc chạy deployment: GitHub connector không cung cấp thao tác tạo repository, trình duyệt tích hợp timeout; chưa có GitHub Actions secrets Cloudflare được xác minh.
+- Cập nhật `CURRENT.md` và `HANDOFF.md` theo trạng thái thực tế; không ghi nhận publish thành công.
