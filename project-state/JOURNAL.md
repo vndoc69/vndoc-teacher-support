@@ -23,3 +23,7 @@
 - 03/12/2026: Kết nối thẻ giao diện tới các sản phẩm đã có URL xác minh: đề thi/ôn thi, cổng game, English Tank, Trường Làng và trang luyện viết. Công cụ Toán vẫn hiển thị trong danh mục nhưng có nhãn chưa có link công khai. Commit `0974c19df6a06848cca83f3bd490d0c8a341d5a6` đã đẩy lên `main`, kích hoạt Cloudflare Pages deploy; chờ kết quả Actions.
 
 - 03/12/2026: GitHub Actions run `47040945780` thành công sau commit giao diện `0974c19df6a06848cca83f3bd490d0c8a341d5a6`; Wrangler xác nhận Cloudflare Pages deployment complete. Preview mới: https://85333e8a.vndoc-teacher-support.pages.dev.
+
+- 03/12/2026: Thêm English 9 Vocabulary Quest vào danh mục với URL đang chạy xác minh từ README dự án. Commit `0b9a8b2e5a9f5b28a01c101a1c40a2b70afcc37c`; workflow run `47041165557` đang chạy.
+
+- 03/12/2026: Run `47041165557` thành công; Cloudflare xác nhận deployment complete cho commit `0b9a8b2e5a9f5b28a01c101a1c40a2b70afcc37c`. URL mới: https://6a4150f6.vndoc-teacher-support.pages.dev.
