@@ -19,3 +19,5 @@
 - 03/12/2026: Workflow run `47038196029` đã checkout và chuẩn bị `dist/` thành công; bước Cloudflare API trả `Authentication error`, nên deploy bị skip. Log chỉ hiển thị secrets dạng masked; chưa thể xác nhận token/account ID. Cần người dùng thay/kiểm tra token và đối chiếu account ID rồi chạy lại.
 
 - 03/12/2026: Người dùng cập nhật Cloudflare secret; chạy lại failed job trong workflow `47038196029`. Lần chạy thứ hai thành công toàn bộ: tạo/kiểm tra Pages project, upload 1 file tĩnh và deploy hoàn tất. URL preview: https://494596f7.vndoc-teacher-support.pages.dev. Bằng chứng: https://github.com/vndoc69/vndoc-teacher-support/actions/runs/47038196029; không đọc/ghi secrets.
+
+- 03/12/2026: Kết nối thẻ giao diện tới các sản phẩm đã có URL xác minh: đề thi/ôn thi, cổng game, English Tank, Trường Làng và trang luyện viết. Công cụ Toán vẫn hiển thị trong danh mục nhưng có nhãn chưa có link công khai. Commit `0974c19df6a06848cca83f3bd490d0c8a341d5a6` đã đẩy lên `main`, kích hoạt Cloudflare Pages deploy; chờ kết quả Actions.
