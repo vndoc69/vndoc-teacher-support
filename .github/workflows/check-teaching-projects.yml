@@ -21,12 +21,12 @@ jobs:
           for label, path in [('Pages','/pages/projects'), ('Workers','/workers/scripts')]:
               names = set()
               for page in range(1,101):
-                  query = '?per_page=25&page='+str(page) if label == 'Pages' else ''
+                  query = '?per_page=10&page='+str(page) if label == 'Pages' else ''
                   try:
                       request=urllib.request.Request(root + path + query, headers=headers)
                       with urllib.request.urlopen(request,timeout=20) as response: body=json.load(response)
                   except urllib.error.HTTPError as e:
-                      print('INVENTORY',label,'HTTP',e.code)
+                      print('INVENTORY',label,'HTTP',e.code,[(err.get('code'),err.get('message','')[:180]) for err in json.load(e).get('errors',[])])
                       break
                   if not body.get('success'): print('INVENTORY',label,'unavailable'); break
                   rows=body['result']
@@ -37,5 +37,5 @@ jobs:
                       if educational.search(name) and not internal.search(name):
                           print('EDU',label,name,row.get('subdomain','') if label == 'Pages' else '')
                   info=body.get('result_info') or {}
-                  if label=='Workers' or len(rows)<25 or (info.get('total_pages') and page>=info['total_pages']): break
+                  if label=='Workers' or len(rows)<10 or (info.get('total_pages') and page>=info['total_pages']): break
               print('TOTAL READ',label,len(names))
