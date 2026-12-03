@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Gọi Tên Học Sinh Ngẫu Nhiên – Vòng Quay May Mắn | VnDoc Games</title>
+  <meta name="description" content="Game gọi tên học sinh ngẫu nhiên miễn phí dành cho giáo viên. Tạo vòng quay tên học sinh vui nhộn, chọn học sinh trả lời bài và tổ chức hoạt động lớp học sinh động.">
+  <meta name="theme-color" content="#1565d8">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:site_name" content="VnDoc Games">
+  <meta property="og:title" content="Gọi Tên Học Sinh Ngẫu Nhiên – Vòng Quay May Mắn | VnDoc Games">
+  <meta property="og:description" content="Vòng quay gọi tên học sinh vui nhộn, miễn phí và riêng tư cho lớp học.">
+  <meta property="og:url" content="https://games.vndoc.edu.vn/goi-ten-hoc-sinh/">
+  <link rel="canonical" href="https://games.vndoc.edu.vn/goi-ten-hoc-sinh/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%231669df'/%3E%3Cpath d='M15 17h11l6 28 6-28h11L39 52H25z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#game">Đi tới trò chơi</a>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Về thư viện dạy học VnDoc">
+      <span class="brand-mark" aria-hidden="true">V</span>
+      <span>VnDoc <b>Games</b></span>
+    </a>
+    <div class="title-lockup">
+      <span class="eyebrow">TRÒ CHƠI LỚP HỌC</span>
+      <strong>Gọi Tên Học Sinh</strong>
+    </div>
+    <nav class="top-actions" aria-label="Tiện ích trò chơi">
+      <button class="icon-button" type="button" data-action="help" aria-label="Mở hướng dẫn"><span aria-hidden="true">?</span><em>Hướng dẫn</em></button>
+      <button class="icon-button" type="button" data-action="sound" aria-pressed="true" aria-label="Tắt âm thanh"><span data-sound-icon aria-hidden="true">🔊</span><em>Âm thanh</em></button>
+      <button class="icon-button" type="button" data-action="present" aria-label="Bật chế độ trình chiếu"><span aria-hidden="true">⛶</span><em>Trình chiếu</em></button>
+    </nav>
+  </header>
+
+  <main id="game" class="game-shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <span class="eyebrow">ĐẾN LƯỢT AI ĐÂY?</span>
+        <h1 id="page-title">Gọi tên học sinh</h1>
+        <p>Vòng quay may mắn chọn học sinh ngẫu nhiên – Cùng học, cùng vui, cùng tỏa sáng!</p>
+      </div>
+      <div class="privacy-pill"><span aria-hidden="true">🔒</span><span><b>Riêng tư tại thiết bị</b>Tên học sinh không được gửi lên máy chủ</span></div>
+    </section>
+
+    <div class="workspace">
+      <aside class="panel roster-panel" aria-labelledby="roster-heading">
+        <div class="panel-heading">
+          <div><span class="step">1</span><h2 id="roster-heading">Danh sách lớp</h2></div>
+          <span class="count-pill"><b data-student-count>0</b> học sinh</span>
+        </div>
+
+        <label class="field-label" for="class-select">Lớp đang dùng</label>
+        <div class="inline-field">
+          <select id="class-select" aria-label="Chọn lớp đã lưu"><option value="">Danh sách hiện tại</option></select>
+          <button class="small-button" type="button" data-action="delete-class" title="Xóa lớp đã lưu" aria-label="Xóa lớp đang chọn">Xóa</button>
+        </div>
+
+        <label class="field-label" for="student-input">Tên học sinh <span>Mỗi dòng một tên</span></label>
+        <textarea id="student-input" rows="10" placeholder="Nhập tên học sinh, mỗi dòng một tên..." spellcheck="false"></textarea>
+        <p class="input-hint">Có thể dán trực tiếp một cột từ Excel hoặc Google Sheets.</p>
+        <div class="button-row">
+          <button class="button primary compact" type="button" data-action="apply-list">Thêm danh sách</button>
+          <label class="button secondary compact file-button">Nhập CSV<input id="csv-input" type="file" accept=".csv,text/csv" aria-label="Nhập danh sách từ file CSV"></label>
+          <button class="button ghost compact" type="button" data-action="clear-list">Xóa</button>
+        </div>
+
+        <details class="save-box">
+          <summary>Lưu danh sách lớp trên thiết bị</summary>
+          <label class="field-label" for="class-name">Tên lớp</label>
+          <div class="inline-field">
+            <input id="class-name" maxlength="60" placeholder="Ví dụ: Lớp 5C">
+            <button class="small-button save" type="button" data-action="save-class">Lưu lớp</button>
+          </div>
+        </details>
+
+        <div class="setting-row">
+          <div><b>Không gọi trùng</b><span>Mỗi bạn một lượt trước khi bắt đầu vòng mới</span></div>
+          <button class="toggle" type="button" role="switch" aria-checked="true" data-action="toggle-repeat"><span></span></button>
+        </div>
+        <div class="setting-row">
+          <label for="mode-select"><b>Chế độ chơi</b><span>Thêm câu hỏi hoặc thử thách vui</span></label>
+          <select id="mode-select">
+            <option value="basic">Gọi tên</option>
+            <option value="question">Hỏi bài nhanh</option>
+            <option value="group">Gọi tên theo nhóm</option>
+            <option value="challenge">Thử thách vui</option>
+          </select>
+        </div>
+        <div id="question-field" class="question-field" hidden>
+          <label class="field-label" for="question-input">Câu hỏi dành cho học sinh</label>
+          <textarea id="question-input" rows="3" maxlength="300" placeholder="Ví dụ: 5 × 8 bằng bao nhiêu?"></textarea>
+        </div>
+        <div id="group-field" class="group-field" hidden>
+          <label class="field-label" for="group-count">Chia lớp thành</label>
+          <div class="group-controls">
+            <select id="group-count" aria-label="Số nhóm">
+              <option value="2">2 nhóm</option><option value="3">3 nhóm</option><option value="4">4 nhóm</option>
+              <option value="5">5 nhóm</option><option value="6">6 nhóm</option><option value="7">7 nhóm</option><option value="8">8 nhóm</option>
+            </select>
+            <select id="group-pick" aria-label="Cách chọn theo nhóm">
+              <option value="student">Chọn một đại diện</option>
+              <option value="group">Chọn cả nhóm</option>
+            </select>
+          </div>
+          <p class="input-hint" data-group-summary>Học sinh được chia đều theo thứ tự danh sách.</p>
+        </div>
+      </aside>
+
+      <section class="arena" aria-labelledby="wheel-heading">
+        <div class="arena-title">
+          <span class="step">2</span>
+          <div><h2 id="wheel-heading">Sẵn sàng quay</h2><p data-round-status>Thêm ít nhất một học sinh để bắt đầu.</p></div>
+        </div>
+        <div class="wheel-zone">
+          <div class="pointer" aria-hidden="true"><span></span></div>
+          <div class="wheel-frame">
+            <canvas id="wheel" width="900" height="900" aria-label="Vòng quay tên học sinh"></canvas>
+            <div class="wheel-hub" aria-hidden="true"><span>V</span><small>VNDOC</small></div>
+          </div>
+          <div class="spin-ticker" data-spin-ticker aria-live="off">Hãy nhập danh sách lớp</div>
+        </div>
+        <button class="spin-button" type="button" data-action="spin" disabled>
+          <span aria-hidden="true">✦</span><b>QUAY NGAY!</b><small>Nhấn phím Space</small>
+        </button>
+        <div class="arena-actions">
+          <button class="text-button" type="button" data-action="undo" disabled>↶ Hoàn tác lượt gần nhất</button>
+          <button class="text-button" type="button" data-action="reset-round" disabled>⟳ Bắt đầu vòng mới</button>
+        </div>
+      </section>
+
+      <aside class="panel history-panel" aria-labelledby="history-heading">
+        <div class="panel-heading">
+          <div><span class="step">3</span><h2 id="history-heading">Lịch sử lượt chơi</h2></div>
+          <button class="small-button" type="button" data-action="clear-history">Xóa</button>
+        </div>
+        <div class="progress-card">
+          <div><span>Đã gọi</span><b><span data-called-count>0</span>/<span data-total-count>0</span></b></div>
+          <div class="progress-track"><span data-progress-bar></span></div>
+        </div>
+        <ol id="history-list" class="history-list"><li class="empty-history"><span aria-hidden="true">✨</span><b>Chưa có lượt quay</b><small>Kết quả sẽ xuất hiện ở đây</small></li></ol>
+        <div class="skipped-box" hidden data-skipped-box>
+          <b>Đang bỏ qua: <span data-skipped-names></span></b>
+          <button class="text-button" type="button" data-action="undo-skip">Hoàn tác bỏ qua</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <section class="seo-content" aria-label="Giới thiệu và hướng dẫn">
+    <article><h2>Cách dùng vòng quay gọi tên</h2><ol><li>Nhập hoặc dán danh sách học sinh, mỗi dòng một tên.</li><li>Chọn chế độ chơi và nhấn <b>Quay ngay</b>.</li><li>Hiển thị kết quả trên máy chiếu; chọn lại, bỏ qua hoặc tiếp tục vòng mới.</li></ol></article>
+    <article><h2>Câu hỏi thường gặp</h2><details><summary>Tên học sinh có được tải lên mạng không?</summary><p>Không. Danh sách và lịch sử chỉ được xử lý, lưu ngay trong trình duyệt trên thiết bị của giáo viên.</p></details><details><summary>Có thể dùng danh sách từ Excel không?</summary><p>Có. Sao chép một cột tên rồi dán vào ô nhập, hoặc xuất cột tên thành CSV để nhập.</p></details></article>
+  </section>
+
+  <dialog id="result-dialog" class="result-dialog" aria-labelledby="result-title">
+    <div class="result-glow" aria-hidden="true"></div>
+    <button class="dialog-close" type="button" data-action="close-result" aria-label="Đóng kết quả">×</button>
+    <span class="result-kicker">ĐẾN LƯỢT BẠN TỎA SÁNG!</span>
+    <h2 id="result-title" data-result-name></h2>
+    <p class="result-message" data-result-message>Bạn được chọn!</p>
+    <div class="result-question" hidden data-result-question data-label="CÂU HỎI"></div>
+    <div class="result-actions">
+      <button class="button primary" type="button" data-action="spin-again">Chọn lại</button>
+      <button class="button secondary" type="button" data-action="skip-student">Bỏ qua bạn này</button>
+      <button class="button ghost" type="button" data-action="close-result">Tiếp tục</button>
+    </div>
+  </dialog>
+
+  <dialog id="help-dialog" class="help-dialog" aria-labelledby="help-title">
+    <button class="dialog-close" type="button" data-action="close-help" aria-label="Đóng hướng dẫn">×</button>
+    <span class="eyebrow">HƯỚNG DẪN NHANH</span><h2 id="help-title">Sẵn sàng trong 30 giây</h2>
+    <div class="help-steps"><div><span>1</span><b>Dán danh sách</b><p>Mỗi dòng một tên; dấu tiếng Việt và tên trùng đều được giữ nguyên.</p></div><div><span>2</span><b>Chọn chế độ</b><p>Dùng gọi tên, hỏi nhanh, chia nhóm hoặc một thử thách vui nhẹ nhàng.</p></div><div><span>3</span><b>Quay và tỏa sáng</b><p>Nhấn nút Quay ngay hoặc phím Space. Bật Trình chiếu khi dùng máy chiếu.</p></div></div>
+    <p class="privacy-note">🔒 Dữ liệu lớp chỉ lưu trên thiết bị này. Dùng “Xóa danh sách” và xóa các lớp đã lưu nếu sử dụng máy dùng chung.</p>
+    <button class="button primary" type="button" data-action="close-help">Đã hiểu</button>
+  </dialog>
+
+  <div id="confetti" class="confetti" aria-hidden="true"></div>
+  <div class="sr-only" role="status" aria-live="polite" data-live-status></div>
+</body>
+</html>

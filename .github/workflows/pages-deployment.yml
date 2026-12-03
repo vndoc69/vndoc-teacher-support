@@ -28,10 +28,31 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v6
 
+      - name: Get the classroom game at its reviewed revision
+        uses: actions/checkout@v6
+        with:
+          repository: vndoc69/batde
+          ref: a82c44b6b20b726d983eddf48bfce5d04ee8a599
+          path: upstream-batde
+          persist-credentials: false
+
       - name: Prepare static site
         run: |
           mkdir -p dist
           cp index.html dist/index.html
+          cp -R assets apps dist/
+          mkdir -p dist/apps/bat-de
+          cp -R upstream-batde/docs/. dist/apps/bat-de/
+
+      - name: Check catalog and responsive navigation in Chrome
+        run: |
+          npm install --prefix "$RUNNER_TEMP/portal-audit" --no-save --no-audit --no-fund playwright-core@1.56.0
+          cp scripts/audit-portal.mjs "$RUNNER_TEMP/portal-audit/"
+          python3 -m http.server 4173 --directory dist --bind 127.0.0.1 >/dev/null 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" || true' EXIT
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:4173/ -o /dev/null
+          node "$RUNNER_TEMP/portal-audit/audit-portal.mjs"
 
       - name: Create Pages project if needed
         env:
