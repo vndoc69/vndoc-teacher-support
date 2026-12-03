@@ -5,6 +5,17 @@ import { chromium } from 'playwright-core';
 const browser = await chromium.launch({channel: 'chrome', headless: true, args: ['--no-sandbox']});
 const base = process.env.PORTAL_BASE || 'http://127.0.0.1:4173/';
 try {
+  if (process.env.PORTAL_BASE) {
+    const probe = await browser.newPage();
+    const deadline = Date.now() + 120_000;
+    while (true) {
+      await probe.goto(base, {waitUntil: 'domcontentloaded'});
+      if (await probe.locator('[data-id="toan-tu-duy"] .launch').count()) break;
+      if (Date.now() >= deadline) throw new Error('The production alias still serves the previous catalog');
+      await new Promise(resolve => setTimeout(resolve, 5000));
+    }
+    await probe.close();
+  }
   for (const width of (process.env.PORTAL_BASE ? [390] : [320,390,768,1024,1440])) {
     const page = await browser.newPage({viewport: {width,height:width > 768 ? 900 : 844}});
     const errors = [];
