@@ -25,3 +25,8 @@ Không đưa secrets Cloudflare vào mã nguồn, log công khai hoặc tài li�
 ## Kết nối sản phẩm
 
 Thẻ điều hướng trên portal đã nối tới các URL chạy công khai: games.vndoc.edu.vn, vndoc-tank-english.pages.dev, vndoc-on-thi worker, vndoc-truong-lang worker và hoclieu.app/tap-viet-chu. Công cụ Toán chưa có URL production được xác minh và được đánh dấu “Chưa có link”. Commit giao diện `0974c19df6a06848cca83f3bd490d0c8a341d5a6`; kiểm tra Actions trước khi báo deployment hoàn tất.
+
+
+## Kết quả deploy mới nhất
+
+Portal đã deploy sau khi nối các liên kết: https://85333e8a.vndoc-teacher-support.pages.dev. Run thành công: https://github.com/vndoc69/vndoc-teacher-support/actions/runs/47040945780.
