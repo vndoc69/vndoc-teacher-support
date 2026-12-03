@@ -23,3 +23,16 @@ Cập nhật: 03/12/2026
 - Repo: https://github.com/vndoc69/vndoc-teacher-support
 - Workflow run: https://github.com/vndoc69/vndoc-teacher-support/actions/runs/47038196029
 - Log triển khai: Wrangler báo `Deployment complete` và trả URL trên.
+
+
+## Kết nối sản phẩm vào danh mục — 03/12/2026
+
+Các thẻ đã chuyển thành liên kết mở sản phẩm ở tab mới:
+- Đề thi & ôn tập → https://vndoc-on-thi.vndoc-reports-094bdb.workers.dev/
+- Ai là triệu phú, Đường đua tri thức, Vòng quay thử thách, Khu vườn trên mây → https://games.vndoc.edu.vn/
+- English Tank → https://vndoc-tank-english.pages.dev/
+- Trường làng VnDoc → https://vndoc-truong-lang.vndoc-reports-094bdb.workers.dev/
+- Luyện viết chữ → https://hoclieu.app/tap-viet-chu
+- Công cụ Toán học chưa có URL triển khai công khai được xác minh; thẻ hiển thị “Chưa có link” để tránh đưa người dùng tới địa chỉ sai.
+
+Commit cập nhật giao diện: `0974c19df6a06848cca83f3bd490d0c8a341d5a6`. Workflow Cloudflare đang được kích hoạt từ commit này; cập nhật URL deployment sau khi Actions hoàn tất.
