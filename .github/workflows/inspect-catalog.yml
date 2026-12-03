@@ -1,0 +1,24 @@
+name: Inspect public teaching catalog
+on:
+  push:
+    branches: [audit/catalog-20261203]
+permissions: {}
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read public landing pages and titles
+        shell: python
+        run: |
+          import concurrent.futures, re, urllib.request
+          urls = """games.vndoc.edu.vn/ games.vndoc.edu.vn/cloud-garden/ games.vndoc.edu.vn/goi-ten-hoc-sinh/ english.vndoc.edu.vn/ vndoc-tank-english.pages.dev/ vndoc-net-chu.pages.dev/ vndoc-learn-english.pages.dev/ vndoc-english9.vndoc-reports-094bdb.workers.dev/ vndoc-on-thi.vndoc-reports-094bdb.workers.dev/ vndoc-exam-builder.vndoc-reports-094bdb.workers.dev/ vndoc-truong-lang.vndoc-reports-094bdb.workers.dev/ vndoc-mathlab.vndoc-reports-094bdb.workers.dev/ vndoc-mathlab.vndoc-reports-094bdb.workers.dev/geometry/ vndoc-classroom-preview.vndoc-reports-094bdb.workers.dev/ batde.vndoc-reports-094bdb.workers.dev/ vndoc69.github.io/batde/ vndoc-university-admissions.vndoc-reports-094bdb.workers.dev/""".split()
+          def read(host):
+              try:
+                  with urllib.request.urlopen('https://'+host,timeout=12) as r:
+                      s=r.read(300000).decode('utf-8','replace')
+                      m=re.search('<title[^>]*>(.*?)</title>',s,re.I|re.S)
+                      return (host,r.status,m.group(1) if m else 'missing title')
+              except Exception as err:
+                  return (host,str(err))
+          for result in concurrent.futures.ThreadPoolExecutor(10).map(read,urls):
+              print('CATALOG',*result)
