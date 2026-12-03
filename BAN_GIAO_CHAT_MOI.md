@@ -19,3 +19,8 @@ Hoàn thiện cổng tổng hợp công cụ dạy học, game dạy học, họ
 Mở URL preview trên máy tính và điện thoại, sau đó gửi các điểm muốn chỉnh. Khi cập nhật mã trên nhánh `main`, GitHub Actions tự deploy lên Cloudflare Pages. Có thể gắn domain riêng sau khi duyệt giao diện.
 
 Không chia sẻ hoặc ghi Cloudflare secrets vào chat hay repo.
+
+
+## Kết nối game và công cụ — 03/12/2026
+
+Đã nối các thẻ trong giao diện tới cổng game `https://games.vndoc.edu.vn/`, English Tank `https://vndoc-tank-english.pages.dev/`, đề thi/ôn thi `https://vndoc-on-thi.vndoc-reports-094bdb.workers.dev/`, Trường Làng `https://vndoc-truong-lang.vndoc-reports-094bdb.workers.dev/`, và luyện viết `https://hoclieu.app/tap-viet-chu`. Công cụ Toán chưa có URL chạy công khai xác minh nên được gắn trạng thái “Chưa có link”. Commit cập nhật `0974c19df6a06848cca83f3bd490d0c8a341d5a6`; kiểm tra workflow Actions để xác nhận deploy.
