@@ -33,6 +33,7 @@ Các thẻ đã chuyển thành liên kết mở sản phẩm ở tab mới:
 - English Tank → https://vndoc-tank-english.pages.dev/
 - Trường làng VnDoc → https://vndoc-truong-lang.vndoc-reports-094bdb.workers.dev/
 - Luyện viết chữ → https://hoclieu.app/tap-viet-chu
+- English 9 Vocabulary Quest → https://vndoc-english9.vndoc-reports-094bdb.workers.dev/
 - Công cụ Toán học chưa có URL triển khai công khai được xác minh; thẻ hiển thị “Chưa có link” để tránh đưa người dùng tới địa chỉ sai.
 
 Commit cập nhật giao diện: `0974c19df6a06848cca83f3bd490d0c8a341d5a6`. Workflow Cloudflare đang được kích hoạt từ commit này; cập nhật URL deployment sau khi Actions hoàn tất.
@@ -43,3 +44,10 @@ Commit cập nhật giao diện: `0974c19df6a06848cca83f3bd490d0c8a341d5a6`. Wor
 - Preview mới nhất: https://85333e8a.vndoc-teacher-support.pages.dev
 - GitHub Actions: https://github.com/vndoc69/vndoc-teacher-support/actions/runs/47040945780 — run 4, trạng thái success. Wrangler xác nhận deploy hoàn tất.
 - Bản đã deploy có các liên kết tới sản phẩm đã xác minh.
+
+
+## Bổ sung English 9
+
+Đã thêm thẻ English 9 Vocabulary Quest, liên kết tới https://vndoc-english9.vndoc-reports-094bdb.workers.dev/. Commit `0b9a8b2e5a9f5b28a01c101a1c40a2b70afcc37c`; Cloudflare workflow run `47041165557` đang chạy.
+
+Bản đã gồm thẻ English 9 được deploy thành công: https://6a4150f6.vndoc-teacher-support.pages.dev. Workflow run https://github.com/vndoc69/vndoc-teacher-support/actions/runs/47041165557 kết thúc success.
