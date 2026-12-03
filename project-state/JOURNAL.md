@@ -27,3 +27,5 @@
 - 03/12/2026: Thêm English 9 Vocabulary Quest vào danh mục với URL đang chạy xác minh từ README dự án. Commit `0b9a8b2e5a9f5b28a01c101a1c40a2b70afcc37c`; workflow run `47041165557` đang chạy.
 
 - 03/12/2026: Run `47041165557` thành công; Cloudflare xác nhận deployment complete cho commit `0b9a8b2e5a9f5b28a01c101a1c40a2b70afcc37c`. URL mới: https://6a4150f6.vndoc-teacher-support.pages.dev.
+
+- 03/12/2026 · Audit toàn cổng. Phép đọc Python bị 403. Chrome mở được 12 trang đích đúng sản phẩm. Đã ghép 15 lối vào, sửa Nét chữ và hai công cụ Toán, bổ sung hoạt động lớp học, phân lớp lại Soạn đề. QA năm chiều rộng đạt. Kiểm tra trên cổng công khai sau deploy đạt ở 390px. Commit 82e44eee8bdbafa4323d8fbd9b9d04b4de7d981c, https://github.com/vndoc69/vndoc-teacher-support/actions/runs/47046589782, bản https://d14a28ea.vndoc-teacher-support.pages.dev.

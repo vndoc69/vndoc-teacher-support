@@ -1,38 +1,16 @@
-# Bàn giao cổng hỗ trợ giáo viên VnDoc
+# Góc giáo viên VnDoc · 03/12/2026
 
-Tiếp tục trong repo [vndoc69/vndoc-teacher-support](https://github.com/vndoc69/vndoc-teacher-support), nhánh `main`. Đọc `project-state/CURRENT.md`, `JOURNAL.md`, tệp này, rồi `HUONG_DAN_DU_AN.md`.
+Cổng đang hoạt động tại https://vndoc-teacher-support.pages.dev/
+Bản phát hành cố định https://d14a28ea.vndoc-teacher-support.pages.dev
+Mã đã phát hành `82e44eee8bdbafa4323d8fbd9b9d04b4de7d981c`, nhánh main của vndoc69/vndoc-teacher-support.
+Bằng chứng nghiệm thu https://github.com/vndoc69/vndoc-teacher-support/actions/runs/47046589782
 
-## Mục tiêu
+15 lối vào dành cho giáo viên. Mười hai đích bên ngoài mở HTTP 200 trong Chrome và ba ứng dụng tĩnh mở trong cổng. Trò chơi kiến thức có chung một bộ chọn ba trò. Tìm không dấu, lọc lớp/môn/loại, lưu trên thiết bị và khôi phục trạng thái sau tải lại đã đạt ở năm chiều rộng từ 320 đến 1440px. Cổng công khai được mở lại thành công trong Chrome ở 390px sau phát hành.
 
-Hoàn thiện cổng công cụ dạy học, game giáo dục, học liệu cho giáo viên lớp 1–12. Triển khai tự động GitHub Actions → Cloudflare Pages.
+Xem [AUDIT.md](https://github.com/vndoc69/vndoc-teacher-support/blob/main/AUDIT.md) để tra danh mục, giới hạn và đề xuất. Điểm còn mở là đường vào riêng từng trò trong EduGames và nghiệm thu trên thiết bị thật với giáo viên.
 
-## Trạng thái hiện tại
+## Tiếp quản
 
-- Preview đã được deploy thành công lên [https://494596f7.vndoc-teacher-support.pages.dev](https://494596f7.vndoc-teacher-support.pages.dev).
-- Pages project: `vndoc-teacher-support`.
-- Workflow run thành công: [https://github.com/vndoc69/vndoc-teacher-support/actions/runs/47038196029](https://github.com/vndoc69/vndoc-teacher-support/actions/runs/47038196029), run ID `47038196029`, lần chạy lại thứ hai. Wrangler log xác nhận “Deployment complete” và báo URL trên.
-- Workflow YAML đã sửa; repo main tự động triển khai các lần cập nhật nguồn.
-- Canva edit: https://www.canva.com/d/HI17gwsE2FjOqwL
+Đọc project-state/CURRENT.md, AUDIT.md và HUONG_DAN_DU_AN.md. index.html định nghĩa các mục. assets/portal.js và assets/portal.css phụ trách tương tác và bố cục. apps/ chứa các công cụ tĩnh kèm theo. Bịt mắt bắt dê được đóng gói từ repo công khai ở SHA cố định.
 
-## Tiếp tục
-
-1. Mở URL preview để duyệt giao diện.
-2. Ghi nhận góp ý của chủ dự án và chỉnh sửa đúng phạm vi.
-3. Sau khi duyệt, có thể cấu hình domain riêng trong Cloudflare Pages; các cập nhật mã trên `main` tự deploy.
-
-Không đưa secrets Cloudflare vào mã nguồn, log công khai hoặc tài liệu.
-
-## Kết nối sản phẩm
-
-Thẻ điều hướng trên portal đã nối tới các URL chạy công khai: games.vndoc.edu.vn, vndoc-tank-english.pages.dev, vndoc-on-thi worker, vndoc-truong-lang worker và hoclieu.app/tap-viet-chu. Công cụ Toán chưa có URL production được xác minh và được đánh dấu “Chưa có link”. Commit giao diện `0974c19df6a06848cca83f3bd490d0c8a341d5a6`; kiểm tra Actions trước khi báo deployment hoàn tất.
-
-
-## Kết quả deploy mới nhất
-
-Portal đã deploy sau khi nối các liên kết: https://85333e8a.vndoc-teacher-support.pages.dev. Run thành công: https://github.com/vndoc69/vndoc-teacher-support/actions/runs/47040945780.
-
-
-English 9 Vocabulary Quest cũng đã được thêm vào portal, URL: https://vndoc-english9.vndoc-reports-094bdb.workers.dev/. Commit `0b9a8b2e5a9f5b28a01c101a1c40a2b70afcc37c`; kiểm tra run `47041165557` để xác nhận deploy mới nhất.
-
-
-Bản mới nhất có English 9 Vocabulary Quest đã deploy thành công tại https://6a4150f6.vndoc-teacher-support.pages.dev; Actions run: https://github.com/vndoc69/vndoc-teacher-support/actions/runs/47041165557.
+Push thay đổi mã vào main để GitHub Actions chuẩn bị dist, kiểm tra Chrome và phát hành lên Cloudflare. Chỉ sửa tài liệu sẽ không chạy deploy. Cập nhật CURRENT, JOURNAL và HANDOFF sau mỗi checkpoint. Bản cố định trước đợt audit là https://6a4150f6.vndoc-teacher-support.pages.dev/.
