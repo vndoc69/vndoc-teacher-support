@@ -1,39 +1,24 @@
-# Bàn giao — Cổng hỗ trợ giáo viên VnDoc
+# Bàn giao cổng hỗ trợ giáo viên VnDoc
+
+Tiếp tục trong repo `https://github.com/vndoc69/vndoc-teacher-support`, nhánh `main`. Đọc theo thứ tự `project-state/CURRENT.md`, `JOURNAL.md`, tệp này, rồi `HUONG_DAN_DU_AN.md`.
 
 ## Mục tiêu
 
-Hoàn thiện cổng tổng hợp công cụ hỗ trợ giáo viên VnDoc, sau đó tự động triển khai miễn phí theo luồng GitHub Actions → Cloudflare Pages.
+Hoàn thiện cổng công cụ dạy học, game giáo dục, học liệu cho giáo viên lớp 1–12. Triển khai tự động GitHub Actions → Cloudflare Pages.
 
-## Tệp chính
+## Đã làm
 
-- `index.html`: giao diện preview độc lập.
-- `.github/workflows/pages-deployment.yml`: workflow deploy Cloudflare Pages khi push nhánh `main`.
-- `DEPLOYMENT.md`: hướng dẫn repository secrets và deploy.
-- `HUONG_DAN_DU_AN.md`: quy tắc cập nhật trạng thái.
-- `project-state/CURRENT.md`: trạng thái chuẩn; đọc trước khi làm.
-- `project-state/JOURNAL.md`: nhật ký sự kiện.
-- `BAN_GIAO_CHAT_MOI.md`: nội dung bàn giao tự chứa để mở chat mới.
+- Đã đẩy preview, workflow và tài liệu bàn giao lên repository GitHub.
+- Workflow tự chuẩn bị `dist/`, tạo Cloudflare Pages project `vndoc-teacher-support` nếu cần rồi deploy.
+- Lỗi YAML ban đầu đã sửa ở commit `ef21cbfb5ca174a4e7f274c433f16b41fb7c9b20`.
 
-## Việc đã thực hiện
+## Trạng thái triển khai / blocker
 
-- Tạo giao diện HTML với tìm kiếm và bộ lọc.
-- Tạo Site Work owner-only; project ID nằm trong `.openai/hosting.json`.
-- Tạo workflow CI/CD có khả năng khởi tạo Cloudflare Pages project nếu project chưa tồn tại.
-- Tạo hướng dẫn `project-state` và các tệp trạng thái.
+- Workflow run `47038196029`: checkout và `cp index.html dist/index.html` thành công.
+- Bước Cloudflare API trả `Authentication error`; deploy step bị skip. Chưa có URL production.
+- GitHub log mask cả hai secrets; chúng có giá trị nhưng không đọc được. Không đoán hoặc in secret.
+- Cần cập nhật `CLOUDFLARE_API_TOKEN` trong GitHub Actions bằng token value mới có scope Account → Cloudflare Pages → Edit, gắn với account đúng; đối chiếu `CLOUDFLARE_ACCOUNT_ID` cùng account.
 
-## Việc còn thiếu / blocker
+## Tiếp tục
 
-- Đã commit cục bộ `d07ccda`; chưa push lên GitHub.
-- Phiên này không có connector/API tạo repository GitHub; trình duyệt tích hợp bị timeout tại trang GitHub tạo repo.
-- Chưa có xác nhận Cloudflare account ID/API token trong GitHub secrets; không thể chạy workflow thành công nếu secrets chưa được thêm.
-- Chưa publish Site Work và chưa có URL production xác nhận.
-
-## Tiếp tục không hỏi lại thông tin đã có
-
-1. Đọc `project-state/CURRENT.md`.
-2. Tạo repository riêng cho project bằng giao diện GitHub hoặc bật API tạo repository.
-3. Push mã nguồn lên `main`; workflow đang chờ secrets Cloudflare.
-4. Thêm `CLOUDFLARE_ACCOUNT_ID` và `CLOUDFLARE_API_TOKEN` (Pages Edit) vào Actions secrets, chạy workflow.
-5. Kiểm tra deployment URL rồi cập nhật `CURRENT.md`, `HANDOFF.md`, `JOURNAL.md`.
-
-Không đưa token vào code, file trạng thái, commit hoặc log. Không ghi là đã deploy trước khi có URL và trạng thái thành công.
+Sau khi người dùng cập nhật secrets, re-run run `47038196029` trong GitHub Actions hoặc dùng API/tool phù hợp. Nếu lỗi tiếp diễn, đọc job logs để phân biệt token sai, quyền thiếu hay account mismatch. Khi thành công, ghi URL thật vào CURRENT/JOURNAL/HANDOFF. Không bao giờ ghi token vào repo hoặc trạng thái.
