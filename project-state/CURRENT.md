@@ -6,19 +6,20 @@ Cập nhật: 03/12/2026
 
 - Preview và mã nguồn đã được đẩy lên repo công khai [vndoc69/vndoc-teacher-support](https://github.com/vndoc69/vndoc-teacher-support), nhánh `main`.
 - Thiết kế Canva chỉnh sửa: https://www.canva.com/d/HI17gwsE2FjOqwL
-- GitHub Actions workflow `.github/workflows/pages-deployment.yml` đã nhận commit `ef21cbfb5ca174a4e7f274c433f16b41fb7c9b20`; lỗi YAML ban đầu đã được sửa.
-- Run `47038196029`: checkout và chuẩn bị `dist/` thành công; gọi Cloudflare API thất bại với `Authentication error` ở bước kiểm tra/tạo Pages project. Deploy bị skip; chưa có Pages URL.
-- Log xác nhận cả hai secret đều được truyền dưới dạng masked/non-empty; giá trị không đọc được. Cần thay/kiểm tra `CLOUDFLARE_API_TOKEN` và đối chiếu account ID với cùng tài khoản Cloudflare.
+- GitHub Actions workflow `.github/workflows/pages-deployment.yml` đã chạy thành công sau khi cập nhật GitHub Actions secrets Cloudflare.
+- Cloudflare Pages đã nhận và phát hành bản preview: [https://494596f7.vndoc-teacher-support.pages.dev](https://494596f7.vndoc-teacher-support.pages.dev). Log Wrangler xác nhận “Deployment complete”.
+- Run GitHub Actions: [https://github.com/vndoc69/vndoc-teacher-support/actions/runs/47038196029](https://github.com/vndoc69/vndoc-teacher-support/actions/runs/47038196029) (run ID `47038196029`, lần chạy lại thứ hai).
+- Pages project: `vndoc-teacher-support`; deployment ID subdomain: `494596f7`.
+- Secrets chỉ được dùng qua GitHub Actions; không đọc hoặc ghi secret vào mã nguồn/trạng thái.
 
 ## Bước tiếp theo
 
-1. Trong GitHub repo Settings → Secrets and variables → Actions, cập nhật `CLOUDFLARE_API_TOKEN` bằng token value mới, có quyền Account → Cloudflare Pages → Edit và áp dụng cho đúng account.
-2. Xác nhận `CLOUDFLARE_ACCOUNT_ID` là Account ID của chính account được chọn trong token.
-3. Re-run run `47038196029` hoặc nhắn để em chạy lại sau khi secret được sửa.
-4. Khi workflow xanh, xác minh URL Pages và cập nhật trạng thái.
+1. Mở [bản preview Cloudflare Pages](https://494596f7.vndoc-teacher-support.pages.dev) và rà soát giao diện trên máy tính/điện thoại.
+2. Gửi góp ý chỉnh sửa giao diện/nội dung; các cập nhật tiếp theo trên nhánh `main` sẽ tự chạy workflow deploy.
+3. Nếu muốn dùng tên miền riêng, sau khi duyệt giao diện mới gắn domain trong Cloudflare Pages.
 
 ## Bằng chứng
 
 - Repo: https://github.com/vndoc69/vndoc-teacher-support
 - Workflow run: https://github.com/vndoc69/vndoc-teacher-support/actions/runs/47038196029
-- Không có token/Account ID nào được đọc hoặc ghi vào mã nguồn.
+- Log triển khai: Wrangler báo `Deployment complete` và trả URL trên.
