@@ -2,18 +2,18 @@
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Công cụ & trò chơi cho giáo viên | VnDoc</title>
 <meta name="description" content="Tìm trò chơi, công cụ và học liệu VnDoc cho tiết dạy. Lọc theo môn, khối lớp và lưu hoạt động thường dùng.">
-<meta name="theme-color" content="#123f3c"><link rel="stylesheet" href="/assets/portal.css"><script defer src="/assets/portal.js?v=20261203-catalog16"></script></head>
+<meta name="theme-color" content="#123f3c"><link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="https://net-chu.vndoc.edu.vn/brand/v1/vndoc-brand.css"><script type="module" src="https://net-chu.vndoc.edu.vn/brand/v1/vndoc-brand.js"></script><script defer src="/assets/portal.js?v=20261205-brand-shell"></script></head>
 <body><a class="skip" href="#catalog">Đến danh mục</a>
-<header><div class="wrap bar"><a class="brand" href="/"><strong>VnDoc</strong><span>Góc giáo viên</span></a><button id="saved" hidden aria-pressed="false">☆ <span>Đã lưu</span> <b id="saved-count">0</b></button></div></header>
+<vndoc-header product="Hỗ trợ giáo viên" variant="full" home="/" main-target="catalog" logo="https://net-chu.vndoc.edu.vn/vndoc-logo.png"><button id="saved" hidden aria-pressed="false">☆ <span>Đã lưu</span> <b id="saved-count">0</b></button></vndoc-header>
 <main class="wrap"><section class="hero" aria-labelledby="title"><div><div class="kicker">VnDoc <span> / </span> Dạy học</div><h1 id="title">Thư viện dạy học</h1><p>Công cụ, trò chơi và học liệu cho lớp 1–12.</p></div><img src="/assets/ga-vndoc.webp" alt="" width="144" height="144"></section>
 <section id="catalog" aria-label="Danh mục hoạt động">
 <form id="filters" role="search" hidden><div class="fields"><label class="search"><span>Tìm hoạt động</span><input id="query" type="search" placeholder="Tên công cụ, trò chơi, từ khóa…" autocomplete="off"></label>
 <label><span>Môn học</span><select id="subject"><option value="">Tất cả môn</option><option>Toán</option><option>Tiếng Việt</option><option>Tiếng Anh</option><option>Liên môn</option></select></label>
 <label><span>Khối lớp</span><select id="grade"><option value="">Tất cả lớp</option><option value="1">Lớp 1</option><option value="2">Lớp 2</option><option value="3">Lớp 3</option><option value="4">Lớp 4</option><option value="5">Lớp 5</option><option value="6">Lớp 6</option><option value="7">Lớp 7</option><option value="8">Lớp 8</option><option value="9">Lớp 9</option><option value="10">Lớp 10</option><option value="11">Lớp 11</option><option value="12">Lớp 12</option></select></label></div>
 <div class="tabs" role="group" aria-label="Loại hoạt động"><button type="button" data-kind="" aria-pressed="true">Tất cả</button><button type="button" data-kind="Công cụ" aria-pressed="false">Công cụ</button><button type="button" data-kind="Trò chơi" aria-pressed="false">Trò chơi</button><button type="button" data-kind="Học liệu" aria-pressed="false">Học liệu</button></div></form>
-<div class="results"><h2 id="heading">Tất cả hoạt động</h2><span id="count" role="status">16 mục</span><button id="reset" hidden>Xóa bộ lọc</button></div>
+<div class="results"><h2 id="heading">Tất cả hoạt động</h2><span id="count" role="status">15 mục</span><button id="reset" hidden>Xóa bộ lọc</button></div>
 <div class="grid">        <article class="card tool" data-id="net-chu" data-kind="Công cụ" data-sub="Tiếng Việt" data-min="1" data-max="3" data-keys="luyện tập viết chữ handwriting">
-          <a class="launch" href="https://vndoc-net-chu.pages.dev/">
+          <a class="launch" href="https://net-chu.vndoc.edu.vn/">
             <span class="row"><span class="icon" aria-hidden="true">✍️</span><span class="meta">Công cụ · Lớp 1–3</span></span>
             <h3>Nét chữ VnDoc</h3><p>Soạn phiếu ô ly, chọn kiểu nét rồi in A4 theo tên học sinh.</p><span class="go">Mở công cụ <span aria-hidden="true">→</span></span>
           </a><button class="save" hidden aria-label="Lưu Nét chữ VnDoc" aria-pressed="false">☆</button>
@@ -25,7 +25,7 @@
           </a><button class="save" hidden aria-label="Lưu Gọi tên học sinh" aria-pressed="false">☆</button>
         </article>
         <article class="card game" data-id="bat-de" data-kind="Trò chơi" data-sub="Liên môn" data-min="1" data-max="12" data-keys="batde bat-de bịt mắt bắt dê gọi tên ngẫu nhiên">
-          <a class="launch" href="https://batde.vndoc-reports-094bdb.workers.dev/">
+          <a class="launch" href="https://batde.vndoc.edu.vn/">
             <span class="row"><span class="icon" aria-hidden="true">🐐</span><span class="meta">Trò chơi · Lớp 1–12</span></span>
             <h3>Bịt mắt bắt dê</h3><p>Chọn học sinh lên bảng bằng một lượt đuổi bắt trên nông trại.</p><span class="go">Vào trò chơi <span aria-hidden="true">→</span></span>
           </a><button class="save" hidden aria-label="Lưu Bịt mắt bắt dê" aria-pressed="false">☆</button>
@@ -43,31 +43,31 @@
           </a><button class="save" hidden aria-label="Lưu Đảo Mây Tri Thức" aria-pressed="false">☆</button>
         </article>
         <article class="card tool" data-id="exam" data-kind="Công cụ" data-sub="Liên môn" data-min="6" data-max="12" data-keys="exam builder kiểm tra ma trận">
-          <a class="launch" href="https://vndoc-exam-builder.vndoc-reports-094bdb.workers.dev/">
+          <a class="launch" href="https://exam.vndoc.edu.vn/">
             <span class="row"><span class="icon" aria-hidden="true">📝</span><span class="meta">Công cụ · Lớp 6–12</span></span>
             <h3>Soạn đề kiểm tra</h3><p>Đăng nhập để chọn câu hỏi, lập ma trận và soạn đề cho lớp.</p><span class="go">Mở công cụ <span aria-hidden="true">→</span></span>
           </a><button class="save" hidden aria-label="Lưu Soạn đề kiểm tra" aria-pressed="false">☆</button>
         </article>
         <article class="card tool" data-id="onthi" data-kind="Công cụ" data-sub="Liên môn" data-min="1" data-max="12" data-keys="kỳ thi giữa học kì kiểm tra">
-          <a class="launch" href="https://vndoc-on-thi.vndoc-reports-094bdb.workers.dev/">
+          <a class="launch" href="https://luyen-thi.vndoc.edu.vn/">
             <span class="row"><span class="icon" aria-hidden="true">📋</span><span class="meta">Công cụ · Lớp 1–12</span></span>
             <h3>Đề thi &amp; ôn tập</h3><p>Chọn lớp và môn để học sinh làm đề, xem điểm và ôn lại.</p><span class="go">Mở công cụ <span aria-hidden="true">→</span></span>
           </a><button class="save" hidden aria-label="Lưu Đề thi &amp; ôn tập" aria-pressed="false">☆</button>
         </article>
         <article class="card tool" data-id="toan-tu-duy" data-kind="Công cụ" data-sub="Toán" data-min="2" data-max="5" data-keys="toan-tu-duy toantuduy tổng hiệu tổng tỉ hiệu tỉ gà thỏ luyện toán">
-          <a class="launch" href="https://toan-tu-duy.vndoc-reports-094bdb.workers.dev/">
+          <a class="launch" href="https://toan-tu-duy.vndoc.edu.vn/">
             <span class="row"><span class="icon" aria-hidden="true">🧩</span><span class="meta">Công cụ · Lớp 2–5</span></span>
             <h3>Toán tư duy thông minh</h3><p>Luyện tổng – hiệu, tổng – tỉ, hiệu – tỉ và bài toán gà – thỏ qua từng phiên 10 câu.</p><span class="go">Luyện Toán <span aria-hidden="true">→</span></span>
           </a><button class="save" hidden aria-label="Lưu Toán tư duy thông minh" aria-pressed="false">☆</button>
         </article>
         <article class="card tool" data-id="mathlab" data-kind="Công cụ" data-sub="Toán" data-min="10" data-max="12" data-keys="đại số vẽ đồ thị toán học">
-          <a class="launch" href="https://vndoc-mathlab.vndoc-reports-094bdb.workers.dev/">
+          <a class="launch" href="https://math.vndoc.edu.vn/">
             <span class="row"><span class="icon" aria-hidden="true">📈</span><span class="meta">Công cụ · Lớp 10–12</span></span>
             <h3>MathLab · Đồ thị hàm số</h3><p>Khảo sát hàm số, lập bảng biến thiên và so sánh đồ thị.</p><span class="go">Mở công cụ <span aria-hidden="true">→</span></span>
           </a><button class="save" hidden aria-label="Lưu MathLab · Đồ thị hàm số" aria-pressed="false">☆</button>
         </article>
         <article class="card tool" data-id="geometry" data-kind="Công cụ" data-sub="Toán" data-min="6" data-max="12" data-keys="mathlab vẽ hình toán hình học">
-          <a class="launch" href="https://vndoc-mathlab.vndoc-reports-094bdb.workers.dev/geometry/">
+          <a class="launch" href="https://math.vndoc.edu.vn/geometry/">
             <span class="row"><span class="icon" aria-hidden="true">📐</span><span class="meta">Công cụ · Lớp 6–12</span></span>
             <h3>Geometry Studio · Vẽ hình</h3><p>Dựng hình, kéo điểm và quan sát các quan hệ hình học.</p><span class="go">Mở công cụ <span aria-hidden="true">→</span></span>
           </a><button class="save" hidden aria-label="Lưu Geometry Studio · Vẽ hình" aria-pressed="false">☆</button>
@@ -78,12 +78,6 @@
             <h3>English Tank</h3><p>Nghe phát âm và điều khiển xe tăng bằng từ vựng tiếng Anh.</p><span class="go">Vào trò chơi <span aria-hidden="true">→</span></span>
           </a><button class="save" hidden aria-label="Lưu English Tank" aria-pressed="false">☆</button>
         </article>
-        <article class="card game" data-id="lang" data-kind="Trò chơi" data-sub="Tiếng Việt" data-min="1" data-max="5" data-keys="thầy đồ trường làng">
-          <a class="launch" href="https://vndoc-truong-lang.vndoc-reports-094bdb.workers.dev/">
-            <span class="row"><span class="icon" aria-hidden="true">🏡</span><span class="meta">Trò chơi · Lớp 1–5</span></span>
-            <h3>Trường Làng VnDoc</h3><p>Chọn lớp, gặp Thầy Đồ và vượt thử thách Tiếng Việt.</p><span class="go">Vào trò chơi <span aria-hidden="true">→</span></span>
-          </a><button class="save" hidden aria-label="Lưu Trường Làng VnDoc" aria-pressed="false">☆</button>
-        </article>
         <article class="card game" data-id="classroom" data-kind="Trò chơi" data-sub="Liên môn" data-min="1" data-max="12" data-keys="triệu phú thi đua nhiều người multiplayer bản thử">
           <a class="launch" href="https://vndoc-classroom-preview.vndoc-reports-094bdb.workers.dev/">
             <span class="row"><span class="icon" aria-hidden="true">🎙️</span><span class="meta">Trò chơi · Lớp 1–12 · Bản thử</span></span>
@@ -91,7 +85,7 @@
           </a><button class="save" hidden aria-label="Lưu Ai là triệu phú · Thi đua lớp học" aria-pressed="false">☆</button>
         </article>
         <article class="card learn" data-id="english9" data-kind="Học liệu" data-sub="Tiếng Anh" data-min="9" data-max="9" data-keys="global success english 9">
-          <a class="launch" href="https://vndoc-english9.vndoc-reports-094bdb.workers.dev/">
+          <a class="launch" href="https://english9.vndoc.edu.vn/">
             <span class="row"><span class="icon" aria-hidden="true">🎧</span><span class="meta">Học liệu · Lớp 9</span></span>
             <h3>Tiếng Anh 9 · Vocabulary Quest</h3><p>Ôn từ vựng, luyện nghe và làm bài tập theo từng Unit.</p><span class="go">Mở học liệu <span aria-hidden="true">→</span></span>
           </a><button class="save" hidden aria-label="Lưu Tiếng Anh 9 · Vocabulary Quest" aria-pressed="false">☆</button>
@@ -108,4 +102,4 @@
             <h3>Tra cứu tổ hợp xét tuyển</h3><p>Tham khảo 20 tổ hợp mẫu theo mã khối hoặc môn học.</p><span class="go">Mở công cụ <span aria-hidden="true">→</span></span>
           </a><button class="save" hidden aria-label="Lưu Tra cứu tổ hợp xét tuyển" aria-pressed="false">☆</button>
         </article></div><div id="empty" hidden><h3></h3><p></p><button id="show-all">Xem tất cả hoạt động</button></div>
-</section></main><footer class="wrap">VnDoc · Học hay, thi tốt</footer></body></html>
+</section></main><vndoc-footer variant="full" logo="https://net-chu.vndoc.edu.vn/vndoc-logo.png"></vndoc-footer></body></html>
