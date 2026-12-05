@@ -7,3 +7,6 @@ Mã phát hành `13fa5f3fd137a281a13a221053b7cc068facfa8a` trên main. [GitHub A
 16 lối vào. Đối chiếu 12 repo GitHub, 4 dự án Cloudflare Pages và 14 Worker trong phạm vi quyền hiện có. Đã thêm Toán tư duy thông minh cho lớp 2–5 và nối Bịt mắt bắt dê tới Worker. Tìm được bằng mã batde hoặc toan-tu-duy. Với dữ liệu Bịt mắt bắt dê đã lưu tại cổng, thẻ tự mở bản tương thích cùng địa chỉ lưu trữ.
 
 Chrome đã kiểm tra ở năm chiều rộng 320–1440px, sau đó mở lại địa chỉ công khai ở 390px, tìm hai thẻ, mở đúng trò và bắt đầu phiên 10 câu của Toán tư duy lớp 5. [Danh mục và đối chiếu](https://github.com/vndoc69/vndoc-teacher-support/blob/main/AUDIT.md).
+
+## Brand Shell rollout 05/12/2026
+Đã thay chrome cũ bằng Brand Shell chung, đổi toàn bộ link chính sang subdomain `vndoc.edu.vn`, bỏ Trường Làng và giảm danh mục còn 15 mục. Commit cuối `4c4bd2c85fd20a1a3c4febbb5c15bf1b0fb8ad91`; Actions `47461246546` PASS; live QA `iteachers.vndoc.edu.vn` PASS. Rollback về `f7643e6` nếu cần.
