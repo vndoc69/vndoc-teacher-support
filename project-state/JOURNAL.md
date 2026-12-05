@@ -31,3 +31,6 @@
 - 03/12/2026 · Audit toàn cổng. Phép đọc Python bị 403. Chrome mở được 12 trang đích đúng sản phẩm. Đã ghép 15 lối vào, sửa Nét chữ và hai công cụ Toán, bổ sung hoạt động lớp học, phân lớp lại Soạn đề. QA năm chiều rộng đạt. Kiểm tra trên cổng công khai sau deploy đạt ở 390px. Commit 82e44eee8bdbafa4323d8fbd9b9d04b4de7d981c, https://github.com/vndoc69/vndoc-teacher-support/actions/runs/47046589782, bản https://d14a28ea.vndoc-teacher-support.pages.dev.
 
 - Đối chiếu 12 repo, 4 Pages, 14 Worker. Lượt kiểm kê Pages đầu bị lỗi kích thước trang, đã sửa và đọc đủ. Bản đầu deploy xong nhưng trang chính còn hiện 15 mục khi kiểm tra. Chỉ định nhánh production và đợi phiên bản mới trước khi xác minh. Đã phát hành 16 mục, gồm hai Worker batde và toan-tu-duy và giữ lối vào dữ liệu batde cũ. https://github.com/vndoc69/vndoc-teacher-support/actions/runs/47159142973. https://afdeec50.vndoc-teacher-support.pages.dev.
+
+## Brand Shell rollout 05/12/2026
+Đã thay chrome cũ bằng Brand Shell chung, đổi toàn bộ link chính sang subdomain `vndoc.edu.vn`, bỏ Trường Làng và giảm danh mục còn 15 mục. Commit cuối `4c4bd2c85fd20a1a3c4febbb5c15bf1b0fb8ad91`; Actions `47461246546` PASS; live QA `iteachers.vndoc.edu.vn` PASS. Rollback về `f7643e6` nếu cần.
