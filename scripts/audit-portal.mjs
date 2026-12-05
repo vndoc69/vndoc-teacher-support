@@ -65,7 +65,7 @@ try {
       assert.equal(await visible.getAttribute('data-id'), 'toan-tu-duy');
       await visible.locator('.launch').click();
       assert.match(await page.title(), /Toán tư duy/i);
-      await page.locator('#gr').selectOption('5');
+      await page.getByRole('button',{name:'Lớp 5',exact:true}).click();
       await page.locator('#go').click();
       assert.ok(await page.locator('#a0').isVisible());
       await page.goBack();
