@@ -22,7 +22,7 @@ try {
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(base);
     const visible = page.locator('.card:visible');
-    assert.equal(await visible.count(), 16);
+    assert.equal(await visible.count(), 15);
     assert.ok(await page.locator('.hero img').evaluate(img => img.complete && img.naturalWidth > 0));
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'horizontal overflow at '+width);
     await page.locator('#query').fill('do thi');
@@ -45,7 +45,7 @@ try {
     await visible.locator('.save').click();
     assert.ok(await page.locator('#empty').isVisible());
     await page.locator('#show-all').click();
-    assert.equal(await visible.count(),16);
+    assert.equal(await visible.count(),15);
     const targets = await page.locator('.launch').evaluateAll(items => items.map(item=>item.href));
     assert.equal(new Set(targets).size,targets.length);
     await page.locator('[data-id=picker] .launch').click();
@@ -53,7 +53,7 @@ try {
     await page.goBack();
     await page.locator('#query').fill('batde');
     assert.equal(await visible.getAttribute('data-id'), 'bat-de');
-    assert.equal(await visible.locator('.launch').getAttribute('href'), 'https://batde.vndoc-reports-094bdb.workers.dev/');
+    assert.equal(await visible.locator('.launch').getAttribute('href'), 'https://batde.vndoc.edu.vn/');
     if (width === 390) {
       await visible.locator('.launch').click();
       assert.match(await page.title(), /bắt dê/i);
