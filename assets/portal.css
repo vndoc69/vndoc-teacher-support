@@ -7,11 +7,7 @@ a {color:inherit;text-decoration:none}
 :focus-visible {outline:3px solid #bd5800;outline-offset:3px}
 [hidden] {display:none!important}
 .wrap {width:min(1192px,calc(100% - 48px));margin-inline:auto}
-header {background:white;border-bottom:1px solid var(--rule)}
-.bar,.brand,.row,.results,.tabs {display:flex;align-items:center}
-.bar {min-height:60px;justify-content:space-between}
-.brand {gap:14px}.brand strong {font-size:27px;font-weight:850;letter-spacing:-.07em;color:#075c4e}
-.brand span {border-left:1px solid var(--rule);padding-left:14px;font-size:14px;font-weight:650}
+.row,.results,.tabs {display:flex;align-items:center}
 button {border:1px solid var(--rule);border-radius:9px;background:white;color:var(--ink);padding:8px 13px;min-height:44px;font-weight:650}
 #saved {font-size:14px}#saved-count {margin-left:3px}
 button[aria-pressed="true"] {color:white;background:#165b4d;border-color:#165b4d}
@@ -42,12 +38,11 @@ input::placeholder {color:#64746b}
 .save {position:absolute;right:6px;top:7px;display:grid;place-items:center;padding:0;width:44px;height:44px;border:none;background:none;font-size:24px;color:#516a5f}
 .save[aria-pressed=true] {background:transparent;color:#885314}
 #empty {text-align:center;padding:24px;border:1px dashed #aabdac;background:white;border-radius:12px}#empty h3,#empty p {margin:0 0 8px}
-footer {padding-block:24px;color:var(--muted);font-size:12px}
 .skip {position:absolute;left:-9999px;top:6px;background:white;padding:10px;z-index:1}.skip:focus {left:6px}
 @media(min-width:1320px){.grid {grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:920px){.grid {grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){
- .wrap {width:calc(100% - 24px)}.bar {min-height:52px}.brand {gap:9px}.brand span {padding-left:9px;font-size:12px}
+ .wrap {width:calc(100% - 24px)}
  main {padding-top:10px}.hero {min-height:98px;border-radius:12px;padding:12px 14px;gap:5px}.hero img {width:62px;height:70px}.hero p {font-size:13px}.kicker {font-size:11px}
  #filters {margin-top:8px;padding:10px}.fields {grid-template-columns:1fr 1fr;gap:6px 8px}.search {grid-column:1/-1}.tabs {gap:0;margin-top:5px}.tabs button {padding:6px 9px}.results {min-height:48px}.results h2 {font-size:18px}
  .grid {grid-template-columns:minmax(0,1fr);gap:8px}.launch {padding:11px 14px}.icon {width:32px;height:32px;font-size:18px}.card h3 {margin:5px 0 2px}.card p {margin-bottom:5px}
