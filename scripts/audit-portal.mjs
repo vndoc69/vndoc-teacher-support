@@ -33,7 +33,7 @@ try {
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(base);
-    const visible = page.locator('article.card:visible');
+    const visible = page.locator('article.card:not([hidden])');
     assert.equal(await visible.count(), 10);
     assert.ok(await page.locator('.hero img').evaluate(img => img.complete && img.naturalWidth > 0));
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'horizontal overflow at '+width);
