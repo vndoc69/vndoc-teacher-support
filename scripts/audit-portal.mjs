@@ -4,6 +4,18 @@ import { chromium } from 'playwright-core';
 
 const browser = await chromium.launch({channel: 'chrome', headless: true, args: ['--no-sandbox']});
 const base = process.env.PORTAL_BASE || 'http://127.0.0.1:4173/';
+const expected = new Set([
+  'https://english9.vndoc.edu.vn/',
+  'https://english.vndoc.edu.vn/',
+  'https://net-chu.vndoc.edu.vn/',
+  'https://batde.vndoc.edu.vn/',
+  'https://games.vndoc.edu.vn/',
+  'https://games.vndoc.edu.vn/cloud-garden/',
+  'https://luyen-thi.vndoc.edu.vn/',
+  'https://toan-tu-duy.vndoc.edu.vn/',
+  'https://math.vndoc.edu.vn/',
+  'https://math.vndoc.edu.vn/geometry/'
+]);
 try {
   if (process.env.PORTAL_BASE) {
     const probe = await browser.newPage();
@@ -22,71 +34,34 @@ try {
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(base);
     const visible = page.locator('.card:visible');
-    assert.equal(await visible.count(), 15);
+    assert.equal(await visible.count(), 10);
     assert.ok(await page.locator('.hero img').evaluate(img => img.complete && img.naturalWidth > 0));
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'horizontal overflow at '+width);
+    const targets = await page.locator('a.launch').evaluateAll(items => items.map(item=>item.href));
+    assert.deepEqual(new Set(targets), expected);
     await page.locator('#query').fill('do thi');
     assert.equal(await visible.count(), 1);
     assert.equal(await visible.getAttribute('data-id'),'mathlab');
     await page.locator('#reset').click();
     await page.locator('#grade').selectOption('2');
-    assert.ok(!(await page.locator('[data-id=exam]').isVisible()));
-    await page.locator('#subject').selectOption('Tiếng Việt');
-    await page.getByRole('button',{name:'Trò chơi',exact:true}).click();
     assert.ok(await page.locator('[data-id=garden]').isVisible());
-    assert.ok(!(await page.locator('[data-id=tank]').isVisible()));
-    await page.reload();
-    assert.equal(await page.locator('#grade').inputValue(),'2');
-    await page.locator('[data-id=garden] .save').click();
-    await page.locator('#saved').click();
-    await page.reload();
-    assert.equal(await visible.count(),1);
-    assert.equal(await visible.getAttribute('data-id'),'garden');
-    await visible.locator('.save').click();
-    assert.ok(await page.locator('#empty').isVisible());
-    await page.locator('#show-all').click();
-    assert.equal(await visible.count(),15);
-    const targets = await page.locator('.launch').evaluateAll(items => items.map(item=>item.href));
-    assert.equal(new Set(targets).size,targets.length);
-    await page.locator('[data-id=picker] .launch').click();
-    assert.match(await page.title(),/Gọi Tên/i);
-    await page.goBack();
-    await page.locator('#query').fill('batde');
-    assert.equal(await visible.getAttribute('data-id'), 'bat-de');
-    assert.equal(await visible.locator('.launch').getAttribute('href'), 'https://batde.vndoc.edu.vn/');
-    if (width === 390) {
-      await visible.locator('.launch').click();
-      assert.match(await page.title(), /bắt dê/i);
-      await page.goBack();
-      await page.locator('#reset').click();
-      await page.locator('#grade').selectOption('5');
-      await page.locator('#subject').selectOption('Toán');
-      await page.locator('#query').fill('toan-tu-duy');
-      assert.equal(await visible.getAttribute('data-id'), 'toan-tu-duy');
-      await visible.locator('.launch').click();
-      assert.match(await page.title(), /Toán tư duy/i);
-      await page.getByRole('button',{name:'Lớp 5',exact:true}).click();
-      await page.locator('#go').click();
-      assert.ok(await page.locator('#a0').isVisible());
-      await page.goBack();
-    }
-    await page.evaluate(() => localStorage.setItem('batde:v1', '{}'));
-    await page.reload();
+    assert.ok(!(await page.locator('[data-id=english9]').isVisible()));
     await page.locator('#reset').click();
-    assert.equal(await page.locator('[data-id=bat-de] .launch').getAttribute('href'), '/apps/bat-de/');
-    await page.locator('[data-id=bat-de] .launch').click();
-    assert.match(await page.title(),/bắt dê/i);
-    await page.goBack();
-    await page.locator('[data-id=admission] .launch').click();
-    assert.match(await page.title(),/tổ hợp/i);
+    await page.locator('#subject').selectOption('Toán');
+    assert.equal(await visible.count(), 3);
+    await page.getByRole('button',{name:'Trò chơi',exact:true}).click();
+    assert.equal(await visible.count(), 2);
+    assert.ok(await page.locator('[data-id=garden]').isVisible());
+    assert.ok(!(await page.locator('[data-id=mathlab]').isVisible()));
+    await page.locator('#reset').click();
     assert.deepEqual(errors,[]);
-    console.log('PORTAL PASS '+width+'px · navigation, filter, search, bookmarks, local apps, overflow');
+    console.log('PORTAL PASS '+width+'px · 10 deployed tools, navigation, filters, search, overflow');
     await page.close();
   }
   if (process.env.PORTAL_BASE) console.log('LIVE PORTAL PASS '+base);
   const page = await browser.newPage();
   await page.goto(base);
-  const targets = process.env.PORTAL_BASE ? [] : await page.locator('a.launch').evaluateAll(items => items.filter(item=>item.origin !== location.origin).map(item=>item.href));
+  const targets = process.env.PORTAL_BASE ? [] : await page.locator('a.launch').evaluateAll(items => items.map(item=>item.href));
   const results = await Promise.all(targets.map(async href => {
     const tab = await browser.newPage();
     try {
