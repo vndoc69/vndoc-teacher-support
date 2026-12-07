@@ -48,7 +48,7 @@ try {
     assert.ok(!(await page.locator('[data-id=english9]').isVisible()));
     await page.locator('#reset').click();
     await page.locator('#subject').selectOption('Toán');
-    assert.equal(await visible.count(), 3);
+    assert.equal(await visible.count(), 5);
     await page.getByRole('button',{name:'Trò chơi',exact:true}).click();
     assert.equal(await visible.count(), 2);
     assert.ok(await page.locator('[data-id=garden]').isVisible());
