@@ -14,3 +14,15 @@ Repo `vndoc69/vndoc-teacher-support`, nhánh main. Đọc AUDIT.md, project-stat
 
 ## Brand Shell rollout 05/12/2026
 Đã thay chrome cũ bằng Brand Shell chung, đổi toàn bộ link chính sang subdomain `vndoc.edu.vn`, bỏ Trường Làng và giảm danh mục còn 15 mục. Commit cuối `4c4bd2c85fd20a1a3c4febbb5c15bf1b0fb8ad91`; Actions `47461246546` PASS; live QA `iteachers.vndoc.edu.vn` PASS. Rollback về `f7643e6` nếu cần.
+
+
+## Bàn giao microsite mô phỏng Khoa học — PASS
+
+Repo `vndoc69/vndoc-teacher-support`, nhánh `main`. Microsite ở `khoa-hoc-mo-phong/index.html`, workflow ở `.github/workflows/khoa-hoc-mo-phong-deploy.yml`.
+
+- URL production: https://vndoc-khoa-hoc-mo-phong.pages.dev
+- Deployment cụ thể: https://37720e0d.vndoc-khoa-hoc-mo-phong.pages.dev
+- Actions run: https://github.com/vndoc69/vndoc-teacher-support/actions/runs/48037692134
+- Commit: `21cc1afd68347d229b312f3fc09c8121e73535d3`
+
+Đọc `project-state/CURRENT.md`, `project-state/JOURNAL.md` và `HUONG_DAN_DU_AN.md` trước khi thay đổi. Mọi push vào thư mục microsite sẽ tự chạy workflow riêng. Bước tiếp theo là kiểm tra trực quan và bổ sung các bài mô phỏng sau khi giáo viên duyệt.
