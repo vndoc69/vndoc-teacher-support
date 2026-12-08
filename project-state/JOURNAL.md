@@ -34,3 +34,8 @@
 
 ## Brand Shell rollout 05/12/2026
 Đã thay chrome cũ bằng Brand Shell chung, đổi toàn bộ link chính sang subdomain `vndoc.edu.vn`, bỏ Trường Làng và giảm danh mục còn 15 mục. Commit cuối `4c4bd2c85fd20a1a3c4febbb5c15bf1b0fb8ad91`; Actions `47461246546` PASS; live QA `iteachers.vndoc.edu.vn` PASS. Rollback về `f7643e6` nếu cần.
+
+
+- 08/12/2026: Thêm `khoa-hoc-mo-phong/index.html` và workflow `.github/workflows/khoa-hoc-mo-phong-deploy.yml` vào `vndoc69/vndoc-teacher-support` bằng GitHub API. Hai commit tạo file là `66b9f803192f1deeb230000a94c53c166d060416` và `21cc1afd68347d229b312f3fc09c8121e73535d3`.
+- 08/12/2026: Workflow [48037692134](https://github.com/vndoc69/vndoc-teacher-support/actions/runs/48037692134) PASS. Bước kiểm tra secrets, tạo Pages project và deploy Wrangler đều thành công. Cloudflare trả URL `https://vndoc-khoa-hoc-mo-phong.pages.dev` và deployment `https://37720e0d.vndoc-khoa-hoc-mo-phong.pages.dev`.
+- 08/12/2026: Không ghi token hoặc account secret vào repo. Microsite hiện là bản thử nghiệm học liệu, chưa phải bộ bài đã thẩm định toàn bộ chương trình.
