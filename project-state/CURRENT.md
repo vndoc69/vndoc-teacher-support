@@ -10,3 +10,14 @@ Chrome đã kiểm tra ở năm chiều rộng 320–1440px, sau đó mở lại
 
 ## Brand Shell rollout 05/12/2026
 Đã thay chrome cũ bằng Brand Shell chung, đổi toàn bộ link chính sang subdomain `vndoc.edu.vn`, bỏ Trường Làng và giảm danh mục còn 15 mục. Commit cuối `4c4bd2c85fd20a1a3c4febbb5c15bf1b0fb8ad91`; Actions `47461246546` PASS; live QA `iteachers.vndoc.edu.vn` PASS. Rollback về `f7643e6` nếu cần.
+
+
+### Microsite mô phỏng Khoa học — PASS (08/12/2026)
+
+- Microsite `khoa-hoc-mo-phong/index.html` đã được ghi vào repo trên nhánh `main`.
+- GitHub Actions run [48037692134](https://github.com/vndoc69/vndoc-teacher-support/actions/runs/48037692134) kết thúc `success`.
+- Cloudflare Pages project `vndoc-khoa-hoc-mo-phong` đã được tạo tự động.
+- URL production: https://vndoc-khoa-hoc-mo-phong.pages.dev
+- Deployment cụ thể: https://37720e0d.vndoc-khoa-hoc-mo-phong.pages.dev
+- Commit triển khai: `21cc1afd68347d229b312f3fc09c8121e73535d3`.
+- Việc tiếp theo: giáo viên rà soát nội dung ba mô phỏng trên máy tính và điện thoại trước khi mở rộng thêm bài.
