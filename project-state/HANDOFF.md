@@ -26,3 +26,6 @@ Repo `vndoc69/vndoc-teacher-support`, nhánh `main`. Microsite ở `khoa-hoc-mo-
 - Commit: `21cc1afd68347d229b312f3fc09c8121e73535d3`
 
 Đọc `project-state/CURRENT.md`, `project-state/JOURNAL.md` và `HUONG_DAN_DU_AN.md` trước khi thay đổi. Mọi push vào thư mục microsite sẽ tự chạy workflow riêng. Bước tiếp theo là kiểm tra trực quan và bổ sung các bài mô phỏng sau khi giáo viên duyệt.
+
+
+Lưu ý: Actions và Cloudflare API đã PASS. Browser smoke check chưa xác minh được trong môi trường hiện tại do DNS `pages.dev` không phân giải được.
