@@ -31,3 +31,8 @@ Trước khi kết thúc luồng chat vì giới hạn:
 Mã nguồn được lưu trên GitHub. Workflow GitHub Actions triển khai nhánh đã chọn lên Cloudflare khi có thay đổi. Dùng GitHub Secrets cho `CLOUDFLARE_API_TOKEN` và `CLOUDFLARE_ACCOUNT_ID`. Không lưu credential trong mã hoặc nhật ký. Sau khi chạy, xác nhận workflow xanh, URL production mở được và cập nhật CURRENT/JOURNAL.
 
 Nếu môi trường không có quyền tạo repository hoặc chưa có Cloudflare secrets, vẫn chuẩn bị mã/workflow và ghi blocker cụ thể trong cả ba hồ sơ trạng thái; không giả định đã đồng bộ/deploy. Chỉ yêu cầu đúng quyền hoặc đầu vào còn thiếu sau khi phần độc lập đã hoàn tất.
+
+
+## Microsite mô phỏng Khoa học
+
+Microsite nằm ở `khoa-hoc-mo-phong/` và được triển khai bởi `.github/workflows/khoa-hoc-mo-phong-deploy.yml` vào Pages project `vndoc-khoa-hoc-mo-phong`. Workflow tự tạo Pages project khi chưa có, dùng hai GitHub Actions secrets hiện có và phát hành URL `pages.dev`. Sau mỗi lần thay đổi microsite phải cập nhật `CURRENT.md`, `JOURNAL.md`, `HANDOFF.md` và `BAN_GIAO_CHAT_MOI.md`. Chỉ ghi URL, commit và run khi có bằng chứng từ GitHub Actions hoặc Cloudflare. Không ghi token, account secret hoặc dữ liệu học sinh.
