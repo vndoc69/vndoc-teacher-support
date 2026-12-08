@@ -24,3 +24,6 @@ Repo `vndoc69/vndoc-teacher-support`, nhánh main. Đọc AUDIT.md, project-stat
 - Commit: `21cc1afd68347d229b312f3fc09c8121e73535d3`
 
 Tệp chính là `khoa-hoc-mo-phong/index.html`. Workflow `khoa-hoc-mo-phong-deploy.yml` tự tạo Pages project nếu thiếu rồi deploy thư mục này. Đọc ba tệp trong `project-state/` trước khi tiếp tục.
+
+
+Lưu ý xác minh: Actions và Cloudflare API đã PASS. Cần mở URL từ trình duyệt người dùng để hoàn tất smoke check trực tiếp.
