@@ -39,3 +39,5 @@
 - 08/12/2026: Thêm `khoa-hoc-mo-phong/index.html` và workflow `.github/workflows/khoa-hoc-mo-phong-deploy.yml` vào `vndoc69/vndoc-teacher-support` bằng GitHub API. Hai commit tạo file là `66b9f803192f1deeb230000a94c53c166d060416` và `21cc1afd68347d229b312f3fc09c8121e73535d3`.
 - 08/12/2026: Workflow [48037692134](https://github.com/vndoc69/vndoc-teacher-support/actions/runs/48037692134) PASS. Bước kiểm tra secrets, tạo Pages project và deploy Wrangler đều thành công. Cloudflare trả URL `https://vndoc-khoa-hoc-mo-phong.pages.dev` và deployment `https://37720e0d.vndoc-khoa-hoc-mo-phong.pages.dev`.
 - 08/12/2026: Không ghi token hoặc account secret vào repo. Microsite hiện là bản thử nghiệm học liệu, chưa phải bộ bài đã thẩm định toàn bộ chương trình.
+
+- 08/12/2026: HTTP probe không phân giải được `pages.dev` trong môi trường hiện tại. Giữ PASS cho GitHub Actions và Cloudflare API, chờ browser smoke check để xác nhận truy cập trực tiếp.
