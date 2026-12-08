@@ -1,0 +1,56 @@
+name: Deploy Khoa hoc mo phong to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "khoa-hoc-mo-phong/**"
+      - ".github/workflows/khoa-hoc-mo-phong-deploy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  deployments: write
+
+concurrency:
+  group: khoa-hoc-mo-phong-production
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CF_PAGES_PROJECT: vndoc-khoa-hoc-mo-phong
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v6
+      - name: Check Cloudflare secrets
+        env:
+          ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          test -n "$ACCOUNT_ID" && test -n "$API_TOKEN"
+      - name: Create Pages project if needed
+        env:
+          ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          endpoint="https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/pages/projects/${CF_PAGES_PROJECT}"
+          code="$(curl --silent --show-error --output /tmp/pages-project.json --write-out '%{http_code}' --header "Authorization: Bearer ${API_TOKEN}" "$endpoint")"
+          if [[ "$code" == "200" ]]; then jq -e '.success == true' /tmp/pages-project.json >/dev/null; exit 0; fi
+          if [[ "$code" != "404" ]]; then jq -r '.errors[]?.message // "Could not inspect Pages project."' /tmp/pages-project.json >&2; exit 1; fi
+          curl --silent --show-error --fail --request POST --header "Authorization: Bearer ${API_TOKEN}" --header 'Content-Type: application/json' --data '{"name":"vndoc-khoa-hoc-mo-phong","production_branch":"main"}' "https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/pages/projects" | jq -e '.success == true' >/dev/null
+      - name: Deploy static simulation site
+        id: deploy
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy khoa-hoc-mo-phong --project-name=vndoc-khoa-hoc-mo-phong
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+      - name: Write deployment summary
+        if: success()
+        run: |
+          echo "Cloudflare Pages: ${{ steps.deploy.outputs.deployment-url }}" >> "$GITHUB_STEP_SUMMARY"
