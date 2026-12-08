@@ -21,3 +21,6 @@ Chrome đã kiểm tra ở năm chiều rộng 320–1440px, sau đó mở lại
 - Deployment cụ thể: https://37720e0d.vndoc-khoa-hoc-mo-phong.pages.dev
 - Commit triển khai: `21cc1afd68347d229b312f3fc09c8121e73535d3`.
 - Việc tiếp theo: giáo viên rà soát nội dung ba mô phỏng trên máy tính và điện thoại trước khi mở rộng thêm bài.
+
+
+- Ghi chú xác minh URL: Cloudflare API báo deployment `37720e0d` success. HTTP smoke check từ môi trường hiện tại không phân giải được `pages.dev`, vì vậy cần mở URL bằng trình duyệt người dùng để hoàn tất kiểm tra trực tiếp.
