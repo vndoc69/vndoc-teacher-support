@@ -35,7 +35,8 @@ try {
     await page.goto(base);
     const visible = page.locator('article.card:not([hidden])');
     assert.equal(await visible.count(), 10);
-    assert.ok(await page.locator('.hero img').evaluate(img => img.complete && img.naturalWidth > 0));
+    assert.equal(await page.locator('#saved').count(), 0);
+    assert.equal(await page.locator('#title').count(), 0);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'horizontal overflow at '+width);
     const targets = await page.locator('a.launch').evaluateAll(items => items.map(item=>item.href));
     assert.deepEqual(new Set(targets), expected);
