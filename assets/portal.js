@@ -55,7 +55,7 @@ function render() {
     if (!card.hidden) count++;
   }
   for (const tab of tabs) tab.setAttribute('aria-pressed', String(tab.dataset.kind === kind));
-  savedButton.setAttribute('aria-pressed', String(savedOnly));
+  if (savedButton) savedButton.setAttribute('aria-pressed', String(savedOnly));
   one('#saved-count').textContent = saved.size;
   one('#heading').textContent = savedOnly ? 'Hoạt động đã lưu' : kind || 'Tất cả hoạt động';
   one('#count').textContent = count + ' mục';
@@ -95,12 +95,13 @@ function clearFilters() {
 }
 
 readSaved();
-one('#filters').hidden = savedButton.hidden = false;
+one('#filters').hidden = false;
+if (savedButton) savedButton.hidden = false;
 one('#filters').addEventListener('submit', event => event.preventDefault());
 query.addEventListener('input', update);
 for (const control of [grade,subject]) control.addEventListener('change', update);
 for (const tab of tabs) tab.addEventListener('click', () => { kind = tab.dataset.kind; update(); });
-savedButton.addEventListener('click', () => {
+savedButton?.addEventListener('click', () => {
   savedOnly = !savedOnly;
   query.value = grade.value = subject.value = kind = '';
   update();
