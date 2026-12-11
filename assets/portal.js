@@ -56,7 +56,8 @@ function render() {
   }
   for (const tab of tabs) tab.setAttribute('aria-pressed', String(tab.dataset.kind === kind));
   if (savedButton) savedButton.setAttribute('aria-pressed', String(savedOnly));
-  one('#saved-count').textContent = saved.size;
+  const savedCount = one('#saved-count');
+  if (savedCount) savedCount.textContent = saved.size;
   one('#heading').textContent = savedOnly ? 'Hoạt động đã lưu' : kind || 'Tất cả hoạt động';
   one('#count').textContent = count + ' mục';
   one('#empty').hidden = count !== 0;
