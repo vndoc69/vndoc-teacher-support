@@ -7,6 +7,7 @@ const query = one('#query');
 const grade = one('#grade');
 const subject = one('#subject');
 const savedButton = one('#saved');
+const gameGroupHeading = one('#goi-ten-heading');
 const storageKey = 'vndoc.teacher.saved.v1';
 const validIds = new Set(cards.map(card => card.dataset.id));
 let kind = '';
@@ -41,6 +42,7 @@ const searchable = new Map(cards.map(card => [card, normalize([
 function render() {
   const terms = normalize(query.value.trim()).split(/\s+/).filter(Boolean);
   let count = 0;
+  let visibleGameGroupCount = 0;
   for (const card of cards) {
     const entry = card.dataset;
     const isSaved = saved.has(entry.id);
@@ -52,8 +54,12 @@ function render() {
     const inGrade = !grade.value || (entry.min && Number(entry.min) <= Number(grade.value) && Number(grade.value) <= Number(entry.max));
     card.hidden = Boolean((kind && entry.kind !== kind) || (subject.value && !entry.sub.split('|').includes(subject.value)) ||
       !inGrade || (savedOnly && !isSaved) || !terms.every(term => searchable.get(card).includes(term)));
-    if (!card.hidden) count++;
+    if (!card.hidden) {
+      count++;
+      if (entry.gameGroup === 'goi-ten') visibleGameGroupCount++;
+    }
   }
+  if (gameGroupHeading) gameGroupHeading.hidden = visibleGameGroupCount === 0;
   for (const tab of tabs) tab.setAttribute('aria-pressed', String(tab.dataset.kind === kind));
   if (savedButton) savedButton.setAttribute('aria-pressed', String(savedOnly));
   const savedCount = one('#saved-count');

@@ -8,7 +8,13 @@ const expected = new Set([
   'https://english9.vndoc.edu.vn/',
   'https://english.vndoc.edu.vn/',
   'https://net-chu.vndoc.edu.vn/',
-  'https://batde.vndoc.edu.vn/',
+  'https://batde.vndoc.edu.vn/?game=goat',
+  'https://batde.vndoc.edu.vn/?game=farm',
+  'https://batde.vndoc.edu.vn/?game=egg',
+  'https://batde.vndoc.edu.vn/?game=fire',
+  'https://batde.vndoc.edu.vn/?game=cards',
+  'https://batde.vndoc.edu.vn/?game=duck',
+  'https://batde.vndoc.edu.vn/?game=tug',
   'https://games.vndoc.edu.vn/',
   'https://games.vndoc.edu.vn/cloud-garden/',
   'https://luyen-thi.vndoc.edu.vn/',
@@ -34,7 +40,7 @@ try {
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(base);
     const visible = page.locator('article.card:not([hidden])');
-    assert.equal(await visible.count(), 10);
+    assert.equal(await visible.count(), 16);
     assert.equal(await page.locator('#saved').count(), 0);
     assert.equal(await page.locator('#title').count(), 0);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'horizontal overflow at '+width);
@@ -55,8 +61,13 @@ try {
     assert.ok(await page.locator('[data-id=garden]').isVisible());
     assert.ok(!(await page.locator('[data-id=mathlab]').isVisible()));
     await page.locator('#reset').click();
+    await page.getByRole('button',{name:'Trò chơi',exact:true}).click();
+    assert.equal(await visible.count(), 10);
+    assert.equal(await page.locator('[data-game-group="goi-ten"]:not([hidden])').count(), 7);
+    assert.ok(await page.locator('#goi-ten-heading').isVisible());
+    await page.locator('#reset').click();
     assert.deepEqual(errors,[]);
-    console.log('PORTAL PASS '+width+'px · 10 deployed tools, navigation, filters, search, overflow');
+    console.log('PORTAL PASS '+width+'px · 16 catalog cards, 7 individual Gọi tên games, navigation, filters, search, overflow');
     await page.close();
   }
   if (process.env.PORTAL_BASE) console.log('LIVE PORTAL PASS '+base);

@@ -27,6 +27,7 @@ input::placeholder {color:#64746b}
 .results {min-height:56px;gap:10px;flex-wrap:wrap}.results h2 {margin:0;font-size:20px;letter-spacing:-.03em}
 #count,.meta {font-size:12px;color:var(--muted)}#reset {margin-left:auto;background:none;border:0;text-decoration:underline;font-size:14px}
 .grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.group-heading {grid-column:1/-1;margin:5px 0 -2px;font-size:16px;letter-spacing:-.02em}
 .card {--color:#176554;--tint:#e6f4ed;min-width:0;position:relative;display:flex;background:white;border:1px solid var(--rule);border-radius:13px;box-shadow:0 2px 4px #21463206}
 .card.game {--color:#925213;--tint:#fff0db}.card.learn {--color:#584689;--tint:#efeafa}
 .card:hover,.card:focus-within {border-color:#87ad9b;box-shadow:0 3px 12px #26493c12}
