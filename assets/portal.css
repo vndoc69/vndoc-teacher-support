@@ -179,6 +179,10 @@ button {font:inherit;cursor:pointer}
   .card p {font-size:12px}
 }
 @media(max-width:520px) {
+  .hero-visual {min-width:0;overflow:hidden}
+  .floating-note {max-width:calc(100% - 8px);white-space:normal}
+  .note-top {right:0}
+  .note-bottom {left:0}
   .wrap {width:calc(100% - 24px)}
   .header-inner {min-height:58px}
   .brand-mark {width:32px;height:32px}
