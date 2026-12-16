@@ -179,6 +179,15 @@ button {font:inherit;cursor:pointer}
   .card p {font-size:12px}
 }
 @media(max-width:520px) {
+  body {overflow-x:hidden}
+  .wrap {width:calc(100% - 24px);max-width:100%}
+  .site-header,.site-footer {max-width:100%;overflow:hidden}
+  .hero {grid-template-columns:minmax(0,1fr)}
+  .hero-visual {width:100%;min-width:0;overflow:hidden}
+  .game-board {width:calc(100% - 24px);max-width:300px}
+  .floating-note {max-width:calc(100% - 16px);white-space:normal}
+  .note-top {right:8px}
+  .note-bottom {left:8px}
   .hero-visual {min-width:0;overflow:hidden}
   .floating-note {max-width:calc(100% - 8px);white-space:normal}
   .note-top {right:0}
